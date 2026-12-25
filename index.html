@@ -1,1448 +1,813 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Rincón de Tejido</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Fuente Inter y Quicksand para un toque acogedor -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Quicksand', 'sans-serif'],
-                    },
-                    colors: {
-                        cream: '#FFF9F7',
-                        blush: {
-                            50: '#FFF5F7',
-                            100: '#FFEBF0',
-                            200: '#FAD4DF',
-                            300: '#F4B4C7',
-                            400: '#E88AA6',
-                            500: '#D66586',
-                            600: '#BA4B6C',
-                            700: '#983B57',
-                        },
-                        berry: '#8C3352',
-                        cocoa: '#4A373B',
-                        muted: '#8A7579'
-                    },
-                    boxShadow: {
-                        soft: '0 8px 24px -6px rgba(186, 75, 108, 0.10)',
-                        card: '0 4px 16px -2px rgba(74, 55, 59, 0.06)',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #FFF9F7;
-            color: #4A373B;
-            -webkit-tap-highlight-color: transparent;
-        }
-        /* Scrollbar sutil y estética */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #FFF5F7;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #FAD4DF;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #E88AA6;
-        }
-        /* Animación suave de entrada */
-        .fade-in {
-            animation: fadeIn 0.25s ease-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        /* Resaltado de talla en la guía de pasos */
-        mark.size-highlight {
-            background-color: #FFEBF0;
-            color: #983B57;
-            font-weight: 700;
-            padding: 0.05rem 0.35rem;
-            border-radius: 0.375rem;
-            border: 1px solid #F4B4C7;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Rincón de Tejido</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #fff5f7;
+      color: #4a353b;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #f7dce4;
+      box-shadow: 0 8px 24px -12px rgba(219, 112, 147, 0.18);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #e76f95, #d4567f);
+      color: #ffffff;
+      transition: transform 0.1s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 8px 18px -6px rgba(212, 86, 127, 0.45);
+      opacity: 0.95;
+    }
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+    .tab-active {
+      background-color: #ffffff;
+      color: #b83b66;
+      box-shadow: 0 2px 10px -2px rgba(212, 86, 127, 0.2);
+    }
+    .size-highlight {
+      background-color: #fde2e9;
+      color: #9e2a52;
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fff0f4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #eeb8c9;
+      border-radius: 999px;
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col pb-24 md:pb-10">
+<body class="min-h-screen flex flex-col">
 
-    <!-- Cabecera Superior -->
-    <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-blush-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <!-- Logo -->
-                <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('proyectos')">
-                    <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-blush-300 to-blush-500 flex items-center justify-center text-white shadow-soft">
-                        <i data-lucide="sparkles" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h1 class="font-display font-bold text-lg sm:text-xl text-berry leading-tight">Mi Rincón de Tejido</h1>
-                        <p class="text-[11px] text-muted hidden sm:block">Tu espacio de lanas, vueltas y patrones</p>
-                    </div>
-                </div>
-
-                <!-- Navegación Desktop -->
-                <nav class="hidden md:flex items-center gap-1.5 bg-blush-50 p-1.5 rounded-2xl border border-blush-100">
-                    <button onclick="switchTab('proyectos')" data-nav="proyectos" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2">
-                        <i data-lucide="folder-heart" class="w-4 h-4"></i> Proyectos
-                    </button>
-                    <button onclick="switchTab('tejer')" data-nav="tejer" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2">
-                        <i data-lucide="timer" class="w-4 h-4"></i> Modo Tejido
-                    </button>
-                    <button onclick="switchTab('stash')" data-nav="stash" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2">
-                        <i data-lucide="package-open" class="w-4 h-4"></i> Mi Stash
-                    </button>
-                    <button onclick="switchTab('calculadora')" data-nav="calculadora" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2">
-                        <i data-lucide="calculator" class="w-4 h-4"></i> Calculadora
-                    </button>
-                </nav>
-
-                <!-- Acción rápida / Indicador de guardado -->
-                <div class="flex items-center gap-2">
-                    <span id="save-indicator" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-muted bg-blush-50 px-3 py-1.5 rounded-full border border-blush-100">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Guardado local
-                    </span>
-                </div>
-            </div>
+  <!-- HEADER CORREGIDO EN UNA LÍNEA -->
+  <header class="sticky top-0 z-30 bg-[#fff5f7]/95 backdrop-blur-md border-b border-[#f7dce4]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      
+      <!-- Logo y Título -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#f18cae] to-[#d4567f] flex items-center justify-center text-white text-lg shadow-sm shrink-0">
+          🧶
         </div>
-    </header>
+        <div class="leading-tight whitespace-nowrap">
+          <h1 class="font-extrabold text-[#4a353b] text-base sm:text-lg tracking-tight whitespace-nowrap">Mi Rincón de Tejido</h1>
+          <p class="hidden sm:block text-[11px] text-[#8c6b74] whitespace-nowrap">Lanas, vueltas y patrones</p>
+        </div>
+      </div>
 
-    <!-- Contenido Principal -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <!-- Navegación Central -->
+      <nav class="hidden md:flex items-center bg-[#fcebf0] p-1 rounded-2xl border border-[#f5d0dc] shrink-0">
+        <button data-tab="proyectos" class="nav-btn tab-active px-3.5 py-1.5 rounded-xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5">
+          📁 Proyectos
+        </button>
+        <button data-tab="tejido" class="nav-btn px-3.5 py-1.5 rounded-xl text-sm font-semibold text-[#7d5c65] hover:text-[#b83b66] whitespace-nowrap transition flex items-center gap-1.5">
+          ⏱️ Modo Tejido
+        </button>
+        <button data-tab="stash" class="nav-btn px-3.5 py-1.5 rounded-xl text-sm font-semibold text-[#7d5c65] hover:text-[#b83b66] whitespace-nowrap transition flex items-center gap-1.5">
+          🧺 Mi Stash
+        </button>
+        <button data-tab="calculadora" class="nav-btn px-3.5 py-1.5 rounded-xl text-sm font-semibold text-[#7d5c65] hover:text-[#b83b66] whitespace-nowrap transition flex items-center gap-1.5">
+          🧮 Calculadora
+        </button>
+      </nav>
 
-        <!-- ======================================================= -->
-        <!-- PESTAÑA 1: PROYECTOS (DASHBOARD)                        -->
-        <!-- ======================================================= -->
-        <section id="tab-proyectos" class="tab-section fade-in space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">Mis Proyectos</h2>
-                    <p class="text-sm text-muted mt-0.5">Gestiona tus labores activas, pausadas y terminadas.</p>
-                </div>
-                <button onclick="openProjectModal()" class="inline-flex items-center justify-center gap-2 bg-blush-500 hover:bg-blush-600 active:scale-[0.98] text-white font-semibold px-5 py-3 rounded-2xl shadow-soft transition-all">
-                    <i data-lucide="plus" class="w-5 h-5"></i> Nuevo Proyecto
-                </button>
+      <!-- Estado / Botón Google Drive -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="openDriveModalBtn" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#f0c7d4] hover:border-[#d4567f] text-xs sm:text-sm font-semibold text-[#6b4852] shadow-sm whitespace-nowrap transition">
+          <span id="driveDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+          <span id="driveStatusText">Conectar Drive</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navegación Móvil -->
+    <div class="md:hidden px-3 pb-2.5 flex items-center justify-between gap-1 overflow-x-auto">
+      <button data-tab="proyectos" class="nav-btn tab-active flex-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap text-center">📁 Proyectos</button>
+      <button data-tab="tejido" class="nav-btn flex-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-[#7d5c65] whitespace-nowrap text-center">⏱️ Tejido</button>
+      <button data-tab="stash" class="nav-btn flex-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-[#7d5c65] whitespace-nowrap text-center">🧺 Stash</button>
+      <button data-tab="calculadora" class="nav-btn flex-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-[#7d5c65] whitespace-nowrap text-center">🧮 Muestra</button>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- SECCIÓN: PROYECTOS -->
+    <section id="tab-proyectos" class="tab-section space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#4a353b]">Mis Proyectos</h2>
+          <p class="text-sm text-[#7d5c65]">Gestiona tus labores activas, pausadas y terminadas.</p>
+        </div>
+        <button id="newProjectBtn" class="btn-primary px-5 py-2.5 rounded-2xl font-bold text-sm shadow-sm flex items-center justify-center gap-2 self-start sm:self-auto">
+          + Nuevo Proyecto
+        </button>
+      </div>
+
+      <!-- Filtros -->
+      <div class="flex flex-wrap gap-2">
+        <button data-filter="todos" class="filter-btn bg-[#d4567f] text-white px-4 py-1.5 rounded-full text-sm font-semibold transition">Todos</button>
+        <button data-filter="En proceso" class="filter-btn bg-white border border-[#f2cfd9] text-[#6b4852] hover:bg-[#fcebf0] px-4 py-1.5 rounded-full text-sm font-semibold transition">En proceso</button>
+        <button data-filter="En pausa" class="filter-btn bg-white border border-[#f2cfd9] text-[#6b4852] hover:bg-[#fcebf0] px-4 py-1.5 rounded-full text-sm font-semibold transition">En pausa</button>
+        <button data-filter="Terminado" class="filter-btn bg-white border border-[#f2cfd9] text-[#6b4852] hover:bg-[#fcebf0] px-4 py-1.5 rounded-full text-sm font-semibold transition">Terminado</button>
+      </div>
+
+      <!-- Grid de Proyectos -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- SECCIÓN: MODO TEJIDO -->
+    <section id="tab-tejido" class="tab-section hidden space-y-5">
+      <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-wrap">
+          <label class="text-sm font-bold text-[#7d5c65]">Proyecto activo:</label>
+          <select id="activeProjectSelect" class="bg-[#fff5f7] border border-[#f0c7d4] rounded-xl px-3.5 py-2 text-sm font-semibold text-[#4a353b] focus:outline-none focus:ring-2 focus:ring-[#e76f95]"></select>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#9e6f7d]">Talla activa</span>
+          <input id="activeSizeInput" type="text" placeholder="Ej: M" class="w-20 text-center bg-[#fff5f7] border border-[#f0c7d4] rounded-xl px-2 py-1.5 text-sm font-bold text-[#b83b66] focus:outline-none focus:ring-2 focus:ring-[#e76f95]" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Columna Izquierda: Contadores, Cronómetro y Notas -->
+        <div class="lg:col-span-5 space-y-5">
+          <!-- Contador Principal -->
+          <div class="glass-card rounded-3xl p-6 text-center space-y-4">
+            <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#8c6b74]">
+              <span>Contador principal</span>
+              <button id="resetMainCounterBtn" class="text-[#d4567f] hover:underline">Reiniciar</button>
             </div>
-
-            <!-- Filtros rápidos de estado -->
-            <div class="flex flex-wrap items-center gap-2">
-                <button onclick="setProjectFilter('Todos')" data-pfilter="Todos" class="pfilter-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-all border">Todos</button>
-                <button onclick="setProjectFilter('En proceso')" data-pfilter="En proceso" class="pfilter-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-all border">En proceso</button>
-                <button onclick="setProjectFilter('En pausa')" data-pfilter="En pausa" class="pfilter-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-all border">En pausa</button>
-                <button onclick="setProjectFilter('Terminado')" data-pfilter="Terminado" class="pfilter-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-all border">Terminado</button>
+            <div id="mainCounterValue" class="text-7xl font-extrabold text-[#b83b66] tabular-nums select-none py-2">0</div>
+            <div class="grid grid-cols-2 gap-3">
+              <button id="mainMinusBtn" class="py-4 rounded-2xl bg-[#fcebf0] hover:bg-[#f7d6e0] text-[#9e2a52] text-3xl font-extrabold transition active:scale-95">−</button>
+              <button id="mainPlusBtn" class="btn-primary py-4 rounded-2xl text-3xl font-extrabold">+</button>
             </div>
+          </div>
 
-            <!-- Grid de Tarjetas de Proyecto -->
-            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                <!-- Se renderiza con JS -->
+          <!-- Contador Secundario -->
+          <div class="glass-card rounded-3xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <input id="secCounterLabel" type="text" value="Repeticiones / Aumentos" class="text-sm font-bold text-[#4a353b] bg-transparent border-b border-transparent focus:border-[#e76f95] focus:outline-none w-2/3" />
+              <button id="resetSecCounterBtn" class="text-xs font-semibold text-[#d4567f] hover:underline">A cero</button>
             </div>
-        </section>
-
-        <!-- ======================================================= -->
-        <!-- PESTAÑA 2: MODO TEJIDO (EL CORAZÓN DE LA APP)           -->
-        <!-- ======================================================= -->
-        <section id="tab-tejer" class="tab-section hidden fade-in space-y-5">
-            <!-- Cabecera del Proyecto Activo -->
-            <div id="knitting-header" class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-blush-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <!-- Se renderiza con JS -->
+            <div class="flex items-center justify-between gap-3">
+              <button id="secMinusBtn" class="w-12 h-12 rounded-2xl bg-[#fcebf0] hover:bg-[#f7d6e0] text-[#9e2a52] text-xl font-bold transition">−</button>
+              <span id="secCounterValue" class="text-3xl font-extrabold text-[#4a353b] tabular-nums">0</span>
+              <button id="secPlusBtn" class="w-12 h-12 rounded-2xl bg-[#e76f95] hover:bg-[#d4567f] text-white text-xl font-bold transition">+</button>
             </div>
+          </div>
 
-            <!-- Estado vacío si no hay proyecto -->
-            <div id="knitting-empty" class="hidden bg-white rounded-3xl p-10 text-center shadow-card border border-blush-100">
-                <div class="w-16 h-16 mx-auto rounded-full bg-blush-100 flex items-center justify-center text-blush-500 mb-4">
-                    <i data-lucide="sparkles" class="w-8 h-8"></i>
-                </div>
-                <h3 class="font-display text-xl font-bold text-cocoa">Aún no tienes un proyecto seleccionado</h3>
-                <p class="text-sm text-muted mt-1 mb-5">Crea tu primer proyecto o elige uno desde el panel principal.</p>
-                <button onclick="switchTab('proyectos')" class="bg-blush-500 hover:bg-blush-600 text-white font-semibold px-6 py-2.5 rounded-2xl shadow-soft transition-all">
-                    Ir a Proyectos
-                </button>
-            </div>
-
-            <!-- Workspace 2 columnas en escritorio / apilado en móvil -->
-            <div id="knitting-workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-
-                <!-- COLUMNA IZQUIERDA: CONTROLES (5 cols en lg) -->
-                <div class="lg:col-span-5 space-y-5">
-
-                    <!-- 1. Contador Principal de Vueltas -->
-                    <div class="bg-white rounded-3xl p-6 shadow-card border border-blush-100 text-center relative overflow-hidden">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-bold uppercase tracking-wider text-blush-500 flex items-center gap-1.5">
-                                <i data-lucide="layers" class="w-4 h-4"></i> Contador Principal
-                            </span>
-                            <button onclick="resetMainCounter()" title="Reiniciar contador" class="text-xs text-muted hover:text-berry flex items-center gap-1 px-2.5 py-1 rounded-lg hover:bg-blush-50 transition-all">
-                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset
-                            </button>
-                        </div>
-
-                        <div class="my-4">
-                            <div id="main-row-count" class="font-display font-bold text-7xl sm:text-8xl text-berry tracking-tight select-none leading-none">0</div>
-                            <p id="main-row-target" class="text-xs font-medium text-muted mt-2">Vuelta actual</p>
-                        </div>
-
-                        <!-- Botones táctiles grandes -->
-                        <div class="grid grid-cols-2 gap-4 mt-5">
-                            <button onclick="changeMainCounter(-1)" class="h-20 rounded-2xl bg-blush-100 hover:bg-blush-200 active:scale-95 text-berry font-bold text-4xl flex items-center justify-center transition-all shadow-sm select-none" aria-label="Restar vuelta">
-                                <i data-lucide="minus" class="w-9 h-9 stroke-[2.75]"></i>
-                            </button>
-                            <button onclick="changeMainCounter(1)" class="h-20 rounded-2xl bg-blush-500 hover:bg-blush-600 active:scale-95 text-white font-bold text-4xl flex items-center justify-center transition-all shadow-soft select-none" aria-label="Sumar vuelta">
-                                <i data-lucide="plus" class="w-9 h-9 stroke-[2.75]"></i>
-                            </button>
-                        </div>
-
-                        <!-- Barra de progreso si tiene vueltas totales -->
-                        <div id="main-progress-wrap" class="mt-5 hidden">
-                            <div class="flex justify-between text-xs font-semibold text-muted mb-1.5">
-                                <span>Progreso total</span>
-                                <span id="main-progress-pct" class="text-berry">0%</span>
-                            </div>
-                            <div class="w-full h-2.5 bg-blush-100 rounded-full overflow-hidden">
-                                <div id="main-progress-bar" class="h-full bg-gradient-to-r from-blush-400 to-berry rounded-full transition-all duration-300" style="width: 0%"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 2. Temporizador / Cronómetro en tiempo real -->
-                    <div class="bg-white rounded-3xl p-5 shadow-card border border-blush-100">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-bold uppercase tracking-wider text-blush-500 flex items-center gap-1.5">
-                                <i data-lucide="clock" class="w-4 h-4"></i> Tiempo de Tejido
-                            </span>
-                            <span id="timer-status-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blush-50 text-muted">En pausa</span>
-                        </div>
-                        <div class="flex items-center justify-between gap-3">
-                            <div>
-                                <div id="timer-display" class="font-display font-bold text-3xl text-cocoa tabular-nums">00:00:00</div>
-                                <p class="text-[11px] text-muted mt-0.5">Total acumulado en este proyecto</p>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <button id="timer-toggle-btn" onclick="toggleTimer()" class="inline-flex items-center gap-1.5 bg-blush-500 hover:bg-blush-600 text-white font-semibold px-4 py-2.5 rounded-xl shadow-soft transition-all text-sm">
-                                    <i data-lucide="play" class="w-4 h-4"></i> Iniciar
-                                </button>
-                                <button onclick="saveTimerSnapshot()" title="Guardar tiempo ahora" class="p-2.5 rounded-xl bg-blush-100 hover:bg-blush-200 text-berry transition-all">
-                                    <i data-lucide="save" class="w-4 h-4"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 3. Contadores Secundarios -->
-                    <div class="bg-white rounded-3xl p-5 shadow-card border border-blush-100">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-bold uppercase tracking-wider text-blush-500 flex items-center gap-1.5">
-                                <i data-lucide="repeat" class="w-4 h-4"></i> Contadores Secundarios
-                            </span>
-                        </div>
-                        <!-- Añadir nuevo contador secundario -->
-                        <div class="flex gap-2 mb-4">
-                            <input id="new-sec-counter-name" type="text" placeholder="Ej: Menguados cada 4 v." class="flex-1 bg-blush-50/70 border border-blush-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blush-300 placeholder:text-muted/70">
-                            <button onclick="addSecondaryCounter()" class="bg-blush-200 hover:bg-blush-300 text-berry font-semibold px-3.5 py-2 rounded-xl text-sm transition-all flex items-center gap-1">
-                                <i data-lucide="plus" class="w-4 h-4"></i> Añadir
-                            </button>
-                        </div>
-                        <div id="secondary-counters-list" class="space-y-2.5">
-                            <!-- Se renderiza con JS -->
-                        </div>
-                    </div>
-
-                    <!-- 4. Notas por Vuelta -->
-                    <div class="bg-white rounded-3xl p-5 shadow-card border border-blush-100">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-bold uppercase tracking-wider text-blush-500 flex items-center gap-1.5">
-                                <i data-lucide="sticky-note" class="w-4 h-4"></i> Notas por Vuelta
-                            </span>
-                            <span id="note-row-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blush-100 text-berry">Vuelta 0</span>
-                        </div>
-                        <div class="flex gap-2 mb-4">
-                            <input id="new-note-input" type="text" placeholder="Ej: Empezar disminuciones de sisa..." onkeypress="if(event.key==='Enter') addRowNote()" class="flex-1 bg-blush-50/70 border border-blush-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blush-300 placeholder:text-muted/70">
-                            <button onclick="addRowNote()" class="bg-blush-500 hover:bg-blush-600 text-white font-semibold px-4 py-2 rounded-xl text-sm transition-all shadow-soft">
-                                Guardar
-                            </button>
-                        </div>
-                        <div id="row-notes-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
-                            <!-- Se renderiza con JS -->
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- COLUMNA DERECHA: PATRÓN Y GUÍA (7 cols en lg) -->
-                <div class="lg:col-span-7 space-y-4">
-                    <div class="bg-white rounded-3xl p-5 shadow-card border border-blush-100">
-                        <!-- Selector interno: Guía paso a paso / Visor PDF -->
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-blush-100 mb-4">
-                            <div class="inline-flex bg-blush-50 p-1 rounded-2xl border border-blush-100 w-full sm:w-auto">
-                                <button onclick="switchPatternView('guide')" id="pview-guide-btn" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-white text-berry shadow-sm">
-                                    <i data-lucide="list-checks" class="w-4 h-4"></i> Guía paso a paso
-                                </button>
-                                <button onclick="switchPatternView('pdf')" id="pview-pdf-btn" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 text-muted hover:text-berry">
-                                    <i data-lucide="file-text" class="w-4 h-4"></i> Visor PDF
-                                </button>
-                            </div>
-
-                            <!-- Resaltador de talla (en vista guía) -->
-                            <div id="size-highlight-wrap" class="flex items-center gap-2">
-                                <label for="size-highlight-input" class="text-xs font-semibold text-muted whitespace-nowrap">Resaltar talla:</label>
-                                <input id="size-highlight-input" type="text" placeholder="Ej: M o 108" oninput="updateSizeHighlight(this.value)" class="w-28 bg-blush-50 border border-blush-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-berry focus:outline-none focus:ring-2 focus:ring-blush-300">
-                            </div>
-                        </div>
-
-                        <!-- Vista 1: Guía paso a paso -->
-                        <div id="pattern-guide-view" class="space-y-4">
-                            <!-- Cuadro para pegar y convertir patrón -->
-                            <div class="bg-blush-50/60 rounded-2xl p-4 border border-blush-100">
-                                <div class="flex items-center justify-between mb-2">
-                                    <label class="text-xs font-bold uppercase tracking-wider text-berry">Pegar texto del patrón</label>
-                                    <button onclick="togglePatternEditor()" id="toggle-editor-btn" class="text-xs font-semibold text-blush-600 hover:underline">Ocultar editor</button>
-                                </div>
-                                <div id="pattern-editor-body" class="space-y-2.5">
-                                    <textarea id="pattern-raw-text" rows="4" placeholder="Pega aquí las instrucciones de tu patrón (cada línea o párrafo se convertirá en un paso marcable)..." class="w-full bg-white border border-blush-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blush-300 resize-y"></textarea>
-                                    <div class="flex flex-wrap items-center justify-between gap-2">
-                                        <span class="text-[11px] text-muted">Se dividirá automáticamente por líneas no vacías.</span>
-                                        <button onclick="convertPatternToSteps()" class="bg-blush-500 hover:bg-blush-600 text-white font-semibold px-4 py-2 rounded-xl text-sm shadow-soft transition-all inline-flex items-center gap-1.5">
-                                            <i data-lucide="wand-2" class="w-4 h-4"></i> Convertir en pasos
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Barra de progreso de pasos -->
-                            <div id="steps-progress-wrap" class="hidden">
-                                <div class="flex justify-between text-xs font-semibold text-muted mb-1.5">
-                                    <span id="steps-progress-label">0 de 0 pasos completados</span>
-                                    <span id="steps-progress-pct" class="text-berry">0%</span>
-                                </div>
-                                <div class="w-full h-2.5 bg-blush-100 rounded-full overflow-hidden">
-                                    <div id="steps-progress-bar" class="h-full bg-gradient-to-r from-blush-400 to-berry rounded-full transition-all duration-300" style="width: 0%"></div>
-                                </div>
-                            </div>
-
-                            <!-- Lista interactiva de pasos -->
-                            <div id="pattern-steps-list" class="space-y-2 max-h-[520px] overflow-y-auto pr-1">
-                                <!-- Se renderiza con JS -->
-                            </div>
-                        </div>
-
-                        <!-- Vista 2: Visor PDF Local -->
-                        <div id="pattern-pdf-view" class="hidden space-y-4">
-                            <div class="bg-blush-50/70 rounded-2xl p-4 border border-dashed border-blush-300 flex flex-col sm:flex-row items-center justify-between gap-3">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-blush-500 shadow-sm">
-                                        <i data-lucide="file-up" class="w-5 h-5"></i>
-                                    </div>
-                                    <div>
-                                        <p class="text-sm font-semibold text-cocoa">Abrir patrón en PDF desde tu dispositivo</p>
-                                        <p id="pdf-file-name" class="text-xs text-muted">El archivo se visualiza en local sin subirse a ningún servidor.</p>
-                                    </div>
-                                </div>
-                                <label class="cursor-pointer bg-blush-500 hover:bg-blush-600 text-white font-semibold px-4 py-2 rounded-xl text-sm shadow-soft transition-all whitespace-nowrap">
-                                    Seleccionar PDF
-                                    <input type="file" accept="application/pdf" onchange="handlePdfUpload(event)" class="hidden">
-                                </label>
-                            </div>
-
-                            <div id="pdf-viewer-container" class="w-full h-[580px] rounded-2xl border border-blush-100 bg-blush-50/40 overflow-hidden flex items-center justify-center">
-                                <div class="text-center p-6 text-muted">
-                                    <i data-lucide="book-open" class="w-10 h-10 mx-auto mb-2 text-blush-300"></i>
-                                    <p class="text-sm font-medium">Selecciona un archivo PDF para verlo aquí mientras tejes.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- ======================================================= -->
-        <!-- PESTAÑA 3: MI STASH (INVENTARIO ILIMITADO)              -->
-        <!-- ======================================================= -->
-        <section id="tab-stash" class="tab-section hidden fade-in space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">Mi Stash</h2>
-                    <p class="text-sm text-muted mt-0.5">Inventario ilimitado de tus lanas, agujas y ganchillos.</p>
-                </div>
-                <!-- Subpestañas Lanas / Agujas -->
-                <div class="inline-flex bg-white p-1.5 rounded-2xl border border-blush-100 shadow-sm self-start">
-                    <button onclick="switchStashSubtab('lanas')" id="stash-tab-lanas" class="px-5 py-2 rounded-xl text-sm font-semibold transition-all bg-blush-500 text-white shadow-soft">
-                        Lanas
-                    </button>
-                    <button onclick="switchStashSubtab('agujas')" id="stash-tab-agujas" class="px-5 py-2 rounded-xl text-sm font-semibold transition-all text-muted hover:text-berry">
-                        Agujas y Ganchillos
-                    </button>
-                </div>
-            </div>
-
-            <!-- Subpestaña: LANAS -->
-            <div id="stash-lanas-view" class="space-y-6">
-                <!-- Formulario añadir lana -->
-                <form onsubmit="addYarn(event)" class="bg-white rounded-3xl p-5 shadow-card border border-blush-100 space-y-4">
-                    <h3 class="font-display font-bold text-lg text-berry flex items-center gap-2">
-                        <i data-lucide="plus-circle" class="w-5 h-5"></i> Añadir nueva lana
-                    </h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
-                        <input required name="brand" type="text" placeholder="Marca (ej: Drops)" class="bg-blush-50/70 border border-blush-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blush-300">
-                        <input required name="color" type="text" placeholder="Color (ej: Rosa palo)" class="bg-blush-50/70 border border-blush-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blush-300">
-                        <input name="composition" type="text" placeholder="Composición (ej: 100% Merino)" class="bg-blush-50/70 border border-blush-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blush-300">
-                        <input name="weight" type="number" min="1" placeholder="Gramaje (g)" class="bg-blush-50/70 border border-blush-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blush-300">
-                        <input name="meters" type="number" min="1" placeholder="Metros (m)" class="bg-blush-50/70 border border-blush-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blush-300">
-                        <input required name="skeins" type="number" min="0" value="1" placeholder="Ovillos" class="bg-blush-50/70 border border-blush-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blush-300">
-                    </div>
-                    <div class="flex justify-end">
-                        <button type="submit" class="bg-blush-500 hover:bg-blush-600 text-white font-semibold px-5 py-2.5 rounded-xl text-sm shadow-soft transition-all">
-                            Guardar en mi stash
-                        </button>
-                    </div>
-                </form>
-
-                <!-- Lista / Tarjetas de lanas -->
-                <div id="yarns-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <!-- Se renderiza con JS -->
-                </div>
-            </div>
-
-            <!-- Subpestaña: AGUJAS Y GANCHILLOS -->
-            <div id="stash-agujas-view" class="hidden space-y-6">
-                <!-- Formulario añadir herramienta -->
-                <form onsubmit="addTool(event)" class="bg-white rounded-3xl p-5 shadow-card border border-blush-100 space-y-4">
-                    <h3 class="font-display font-bold text-lg text-berry flex items-center gap-2">
-                        <i data-lucide="plus-circle" class="w-5 h-5"></i> Añadir aguja o ganchillo
-                    </h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <select name="type" required class="bg-blush-50/70 border border-blush-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blush-300">
-                            <option value="Circular">Aguja Circular</option>
-                            <option value="Recta">Aguja Recta</option>
-                            <option value="Ganchillo">Ganchillo</option>
-                        </select>
-                        <input required name="size" type="number" step="0.25" min="0.5" placeholder="Grosor en mm (ej: 4.5)" class="bg-blush-50/70 border border-blush-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blush-300">
-                        <input name="cable" type="text" placeholder="Longitud cable (opcional, ej: 80 cm)" class="bg-blush-50/70 border border-blush-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blush-300">
-                    </div>
-                    <div class="flex justify-end">
-                        <button type="submit" class="bg-blush-500 hover:bg-blush-600 text-white font-semibold px-5 py-2.5 rounded-xl text-sm shadow-soft transition-all">
-                            Añadir herramienta
-                        </button>
-                    </div>
-                </form>
-
-                <!-- Lista de herramientas -->
-                <div id="tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <!-- Se renderiza con JS -->
-                </div>
-            </div>
-        </section>
-
-        <!-- ======================================================= -->
-        <!-- PESTAÑA 4: CALCULADORA DE MUESTRA                       -->
-        <!-- ======================================================= -->
-        <section id="tab-calculadora" class="tab-section hidden fade-in space-y-6">
+          <!-- Cronómetro -->
+          <div class="glass-card rounded-3xl p-5 flex items-center justify-between gap-4">
             <div>
-                <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">Calculadora de Muestra</h2>
-                <p class="text-sm text-muted mt-0.5">Calcula al instante cuántos puntos montar y cuántas vueltas tejer según tu muestra de 10×10 cm.</p>
+              <p class="text-xs font-bold uppercase tracking-wider text-[#8c6b74]">Tiempo tejido</p>
+              <p id="timerDisplay" class="text-2xl font-extrabold text-[#4a353b] tabular-nums">00:00:00</p>
             </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- Inputs -->
-                <div class="bg-white rounded-3xl p-6 shadow-card border border-blush-100 space-y-5">
-                    <h3 class="font-display font-bold text-lg text-berry flex items-center gap-2">
-                        <i data-lucide="ruler" class="w-5 h-5"></i> Datos de tu muestra y prenda
-                    </h3>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="space-y-1.5">
-                            <label class="text-xs font-semibold text-muted uppercase tracking-wide">Puntos en 10 cm</label>
-                            <input id="calc-sts" type="number" step="0.5" min="1" value="20" oninput="calculateGauge()" class="w-full bg-blush-50/70 border border-blush-200 rounded-2xl px-4 py-3 text-lg font-bold text-cocoa focus:outline-none focus:ring-2 focus:ring-blush-300">
-                        </div>
-                        <div class="space-y-1.5">
-                            <label class="text-xs font-semibold text-muted uppercase tracking-wide">Vueltas en 10 cm</label>
-                            <input id="calc-rows" type="number" step="0.5" min="1" value="28" oninput="calculateGauge()" class="w-full bg-blush-50/70 border border-blush-200 rounded-2xl px-4 py-3 text-lg font-bold text-cocoa focus:outline-none focus:ring-2 focus:ring-blush-300">
-                        </div>
-                        <div class="space-y-1.5">
-                            <label class="text-xs font-semibold text-muted uppercase tracking-wide">Ancho deseado (cm)</label>
-                            <input id="calc-width" type="number" step="0.5" min="1" value="50" oninput="calculateGauge()" class="w-full bg-blush-50/70 border border-blush-200 rounded-2xl px-4 py-3 text-lg font-bold text-cocoa focus:outline-none focus:ring-2 focus:ring-blush-300">
-                        </div>
-                        <div class="space-y-1.5">
-                            <label class="text-xs font-semibold text-muted uppercase tracking-wide">Largo deseado (cm)</label>
-                            <input id="calc-length" type="number" step="0.5" min="1" value="60" oninput="calculateGauge()" class="w-full bg-blush-50/70 border border-blush-200 rounded-2xl px-4 py-3 text-lg font-bold text-cocoa focus:outline-none focus:ring-2 focus:ring-blush-300">
-                        </div>
-                    </div>
-
-                    <p class="text-xs text-muted bg-blush-50 rounded-2xl p-3.5 border border-blush-100">
-                        <strong>Consejo:</strong> Para obtener una muestra fiable, teje un cuadrado de al menos 12×12 cm, bloquéalo como harás con tu prenda final y mide los 10 cm centrales.
-                    </p>
-                </div>
-
-                <!-- Resultados en tiempo real -->
-                <div class="bg-gradient-to-br from-blush-100/80 via-white to-blush-50 rounded-3xl p-6 shadow-soft border border-blush-200 flex flex-col justify-center gap-5">
-                    <h3 class="font-display font-bold text-lg text-berry text-center">Resultado en tiempo real</h3>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="bg-white rounded-2xl p-6 text-center shadow-sm border border-blush-100">
-                            <p class="text-xs font-bold uppercase tracking-wider text-muted mb-2">Puntos a montar</p>
-                            <div id="calc-result-sts" class="font-display font-bold text-5xl text-berry">100</div>
-                            <p id="calc-sts-per-cm" class="text-xs text-muted mt-2">2.0 puntos / cm</p>
-                        </div>
-
-                        <div class="bg-white rounded-2xl p-6 text-center shadow-sm border border-blush-100">
-                            <p class="text-xs font-bold uppercase tracking-wider text-muted mb-2">Vueltas totales aprox.</p>
-                            <div id="calc-result-rows" class="font-display font-bold text-5xl text-berry">168</div>
-                            <p id="calc-rows-per-cm" class="text-xs text-muted mt-2">2.8 vueltas / cm</p>
-                        </div>
-                    </div>
-                </div>
+            <div class="flex gap-2">
+              <button id="timerToggleBtn" class="btn-primary px-4 py-2 rounded-xl text-sm font-bold">Iniciar</button>
+              <button id="timerResetBtn" class="px-3 py-2 rounded-xl bg-[#fcebf0] text-[#7d5c65] text-sm font-semibold hover:bg-[#f7d6e0]">0</button>
             </div>
-        </section>
+          </div>
 
-    </main>
-
-    <!-- Navegación Inferior para Móvil -->
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-blush-100 px-2 py-2 flex items-center justify-around shadow-[0_-4px_16px_rgba(74,55,59,0.06)]">
-        <button onclick="switchTab('proyectos')" data-mnav="proyectos" class="mnav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-semibold transition-all">
-            <i data-lucide="folder-heart" class="w-5 h-5"></i> Proyectos
-        </button>
-        <button onclick="switchTab('tejer')" data-mnav="tejer" class="mnav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-semibold transition-all">
-            <i data-lucide="timer" class="w-5 h-5"></i> Tejer
-        </button>
-        <button onclick="switchTab('stash')" data-mnav="stash" class="mnav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-semibold transition-all">
-            <i data-lucide="package-open" class="w-5 h-5"></i> Stash
-        </button>
-        <button onclick="switchTab('calculadora')" data-mnav="calculadora" class="mnav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-semibold transition-all">
-            <i data-lucide="calculator" class="w-5 h-5"></i> Muestra
-        </button>
-    </nav>
-
-    <!-- ======================================================= -->
-    <!-- MODAL: NUEVO / EDITAR PROYECTO                          -->
-    <!-- ======================================================= -->
-    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa/40 backdrop-blur-xs">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-xl border border-blush-100 fade-in max-h-[90vh] overflow-y-auto">
-            <div class="flex items-center justify-between mb-4">
-                <h3 class="font-display font-bold text-xl text-berry">Nuevo Proyecto</h3>
-                <button onclick="closeProjectModal()" class="p-2 rounded-xl hover:bg-blush-50 text-muted">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
+          <!-- Notas por vuelta -->
+          <div class="glass-card rounded-3xl p-5 space-y-3">
+            <h3 class="text-sm font-bold text-[#4a353b]">Notas por vuelta</h3>
+            <div class="flex gap-2">
+              <input id="noteInput" type="text" placeholder="Ej: Cambio de ovillo / Menguado..." class="flex-1 bg-[#fff5f7] border border-[#f0c7d4] rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#e76f95]" />
+              <button id="addNoteBtn" class="btn-primary px-4 py-2 rounded-xl text-sm font-bold shrink-0">Guardar</button>
             </div>
-            <form onsubmit="saveNewProject(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-muted mb-1">Nombre del proyecto *</label>
-                    <input required name="name" type="text" placeholder="Ej: Jersey de otoño rosa" class="w-full bg-blush-50/70 border border-blush-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blush-300">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-muted mb-1">Técnica</label>
-                        <select name="technique" class="w-full bg-blush-50/70 border border-blush-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blush-300">
-                            <option value="Dos agujas">Dos agujas</option>
-                            <option value="Crochet">Crochet</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-muted mb-1">Estado</label>
-                        <select name="status" class="w-full bg-blush-50/70 border border-blush-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blush-300">
-                            <option value="En proceso">En proceso</option>
-                            <option value="En pausa">En pausa</option>
-                            <option value="Terminado">Terminado</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="grid grid-cols-3 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-muted mb-1">Talla</label>
-                        <input name="size" type="text" value="M" placeholder="S, M, L, Única" class="w-full bg-blush-50/70 border border-blush-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blush-300">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-muted mb-1">Aguja (mm)</label>
-                        <input name="needle" type="text" placeholder="4.5" class="w-full bg-blush-50/70 border border-blush-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blush-300">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-muted mb-1">Vueltas totales</label>
-                        <input name="totalRows" type="number" min="0" placeholder="Opcional" class="w-full bg-blush-50/70 border border-blush-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blush-300">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-muted mb-1">Lana asignada (opcional)</label>
-                    <input name="yarn" type="text" placeholder="Ej: Drops Merino Extra Fine - Rosa Palo" class="w-full bg-blush-50/70 border border-blush-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blush-300">
-                </div>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeProjectModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-muted hover:bg-blush-50 transition-all">Cancelar</button>
-                    <button type="submit" class="bg-blush-500 hover:bg-blush-600 text-white font-semibold px-6 py-2.5 rounded-xl text-sm shadow-soft transition-all">Crear Proyecto</button>
-                </div>
-            </form>
+            <ul id="notesList" class="space-y-2 max-h-48 overflow-y-auto pr-1 text-sm"></ul>
+          </div>
         </div>
+
+        <!-- Columna Derecha: Guía de pasos + PDF Local -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Subir PDF local -->
+          <div class="glass-card rounded-3xl p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h3 class="text-base font-bold text-[#4a353b]">📄 Visor de patrón (PDF local)</h3>
+              <label class="cursor-pointer px-4 py-1.5 rounded-xl bg-[#fcebf0] hover:bg-[#f7d6e0] text-[#b83b66] text-xs font-bold transition">
+                Elegir PDF
+                <input id="pdfFileInput" type="file" accept="application/pdf" class="hidden" />
+              </label>
+            </div>
+            <div id="pdfViewerContainer" class="hidden rounded-2xl overflow-hidden border border-[#f0c7d4] bg-white">
+              <iframe id="pdfFrame" class="w-full h-[380px]" title="Visor PDF"></iframe>
+            </div>
+            <p id="pdfHint" class="text-xs text-[#8c6b74]">Selecciona un PDF desde tu dispositivo para verlo aquí mientras cuentas vueltas.</p>
+          </div>
+
+          <!-- Conversor de texto a pasos -->
+          <div class="glass-card rounded-3xl p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-[#4a353b]">✨ Guía paso a paso (Checklist)</h3>
+              <button id="toggleParserBtn" class="text-xs font-bold text-[#d4567f] hover:underline">Pegar / Editar patrón</button>
+            </div>
+            <div id="parserBox" class="hidden space-y-2">
+              <textarea id="patternTextInput" rows="4" placeholder="Pega aquí las líneas de tu patrón (una instrucción por línea)..." class="w-full bg-[#fff5f7] border border-[#f0c7d4] rounded-2xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#e76f95]"></textarea>
+              <button id="parsePatternBtn" class="btn-primary px-4 py-2 rounded-xl text-xs font-bold">Convertir en pasos</button>
+            </div>
+            <ul id="stepsList" class="space-y-2 max-h-[340px] overflow-y-auto pr-1"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: MI STASH -->
+    <section id="tab-stash" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#4a353b]">Mi Stash</h2>
+          <p class="text-sm text-[#7d5c65]">Inventario ilimitado de tus lanas, ovillos y herramientas.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Lanas -->
+        <div class="glass-card rounded-3xl p-5 space-y-4">
+          <h3 class="text-lg font-bold text-[#4a353b]">🧶 Lanas y ovillos</h3>
+          <form id="yarnForm" class="grid grid-cols-2 gap-2.5">
+            <input id="yarnBrand" required placeholder="Marca / Línea" class="bg-[#fff5f7] border border-[#f0c7d4] rounded-xl px-3 py-2 text-sm" />
+            <input id="yarnColor" required placeholder="Color / Lote" class="bg-[#fff5f7] border border-[#f0c7d4] rounded-xl px-3 py-2 text-sm" />
+            <input id="yarnWeight" placeholder="Peso (g) y metros" class="bg-[#fff5f7] border border-[#f0c7d4] rounded-xl px-3 py-2 text-sm" />
+            <input id="yarnQty" type="number" min="1" value="1" placeholder="Ovillos" class="bg-[#fff5f7] border border-[#f0c7d4] rounded-xl px-3 py-2 text-sm" />
+            <button type="submit" class="col-span-2 btn-primary py-2 rounded-xl text-sm font-bold">+ Añadir lana</button>
+          </form>
+          <ul id="yarnList" class="space-y-2 max-h-80 overflow-y-auto pr-1"></ul>
+        </div>
+
+        <!-- Herramientas -->
+        <div class="glass-card rounded-3xl p-5 space-y-4">
+          <h3 class="text-lg font-bold text-[#4a353b]">🪡 Agujas y ganchillos</h3>
+          <form id="toolForm" class="grid grid-cols-2 gap-2.5">
+            <input id="toolType" required placeholder="Tipo (Circulares, Crochet...)" class="bg-[#fff5f7] border border-[#f0c7d4] rounded-xl px-3 py-2 text-sm" />
+            <input id="toolSize" required placeholder="Grosor (ej. 4 mm)" class="bg-[#fff5f7] border border-[#f0c7d4] rounded-xl px-3 py-2 text-sm" />
+            <input id="toolNote" placeholder="Cable / Material (opcional)" class="col-span-2 bg-[#fff5f7] border border-[#f0c7d4] rounded-xl px-3 py-2 text-sm" />
+            <button type="submit" class="col-span-2 btn-primary py-2 rounded-xl text-sm font-bold">+ Añadir herramienta</button>
+          </form>
+          <ul id="toolList" class="space-y-2 max-h-80 overflow-y-auto pr-1"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: CALCULADORA -->
+    <section id="tab-calculadora" class="tab-section hidden max-w-2xl mx-auto">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div>
+          <h2 class="text-2xl font-extrabold text-[#4a353b]">Calculadora de Muestra</h2>
+          <p class="text-sm text-[#7d5c65]">Calcula cuántos puntos montar o vueltas tejer según tu muestra en 10×10 cm.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-[#7d5c65] mb-1">Puntos en 10 cm</label>
+            <input id="gaugeStitches" type="number" step="0.5" value="20" class="w-full bg-[#fff5f7] border border-[#f0c7d4] rounded-xl px-4 py-2.5 text-base font-bold text-[#4a353b]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#7d5c65] mb-1">Vueltas en 10 cm</label>
+            <input id="gaugeRows" type="number" step="0.5" value="28" class="w-full bg-[#fff5f7] border border-[#f0c7d4] rounded-xl px-4 py-2.5 text-base font-bold text-[#4a353b]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#7d5c65] mb-1">Ancho deseado (cm)</label>
+            <input id="targetWidth" type="number" step="0.5" value="50" class="w-full bg-[#fff5f7] border border-[#f0c7d4] rounded-xl px-4 py-2.5 text-base font-bold text-[#4a353b]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#7d5c65] mb-1">Largo deseado (cm)</label>
+            <input id="targetLength" type="number" step="0.5" value="60" class="w-full bg-[#fff5f7] border border-[#f0c7d4] rounded-xl px-4 py-2.5 text-base font-bold text-[#4a353b]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 pt-2">
+          <div class="rounded-2xl bg-[#fcebf0] p-4 text-center">
+            <p class="text-xs font-bold uppercase text-[#9e6f7d]">Puntos a montar</p>
+            <p id="calcStitchesOut" class="text-4xl font-extrabold text-[#b83b66] mt-1">100</p>
+          </div>
+          <div class="rounded-2xl bg-[#fcebf0] p-4 text-center">
+            <p class="text-xs font-bold uppercase text-[#9e6f7d]">Vueltas a tejer</p>
+            <p id="calcRowsOut" class="text-4xl font-extrabold text-[#b83b66] mt-1">168</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL: NUEVO PROYECTO -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-[#f7dce4]">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-extrabold text-[#4a353b]">Nuevo Proyecto</h3>
+        <button id="closeProjectModalBtn" class="text-[#8c6b74] hover:text-[#4a353b] text-2xl leading-none">&times;</button>
+      </div>
+      <form id="projectForm" class="space-y-3">
+        <input id="projName" required placeholder="Nombre (ej. Sophie Scarf)" class="w-full bg-[#fff5f7] border border-[#f0c7d4] rounded-xl px-3.5 py-2.5 text-sm" />
+        <div class="grid grid-cols-2 gap-3">
+          <select id="projStatus" class="bg-[#fff5f7] border border-[#f0c7d4] rounded-xl px-3 py-2.5 text-sm">
+            <option value="En proceso">En proceso</option>
+            <option value="En pausa">En pausa</option>
+            <option value="Terminado">Terminado</option>
+          </select>
+          <input id="projSize" placeholder="Talla (ej. M)" class="bg-[#fff5f7] border border-[#f0c7d4] rounded-xl px-3 py-2.5 text-sm" />
+        </div>
+        <input id="projYarn" placeholder="Lana asignada" class="w-full bg-[#fff5f7] border border-[#f0c7d4] rounded-xl px-3.5 py-2.5 text-sm" />
+        <input id="projNeedle" placeholder="Agujas / Ganchillo (ej. 4 mm)" class="w-full bg-[#fff5f7] border border-[#f0c7d4] rounded-xl px-3.5 py-2.5 text-sm" />
+        <button type="submit" class="w-full btn-primary py-2.5 rounded-xl font-bold text-sm">Crear proyecto</button>
+      </form>
     </div>
+  </div>
 
-    <!-- ======================================================= -->
-    <!-- TOAST DE NOTIFICACIÓN (SIN ALERTS)                      -->
-    <!-- ======================================================= -->
-    <div id="toast" class="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 bg-cocoa text-white text-sm font-medium px-4 py-3 rounded-2xl shadow-lg transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-2">
-        <i data-lucide="check-circle-2" class="w-4 h-4 text-blush-300"></i>
-        <span id="toast-msg">Guardado</span>
+  <!-- MODAL: GOOGLE DRIVE Y COPIA DE SEGURIDAD -->
+  <div id="driveModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-5 shadow-2xl border border-[#f7dce4]">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-extrabold text-[#4a353b]">☁️ Google Drive y Copias</h3>
+        <button id="closeDriveModalBtn" class="text-[#8c6b74] hover:text-[#4a353b] text-2xl leading-none">&times;</button>
+      </div>
+
+      <div class="space-y-2.5">
+        <label class="block text-xs font-bold uppercase tracking-wider text-[#8c6b74]">Client ID de Google Cloud</label>
+        <input id="clientIdInput" type="text" placeholder="12345...apps.googleusercontent.com" class="w-full bg-[#fff5f7] border border-[#f0c7d4] rounded-xl px-3 py-2 text-xs font-mono" />
+        <div class="flex gap-2">
+          <button id="saveClientIdBtn" class="px-4 py-2 rounded-xl bg-[#fcebf0] hover:bg-[#f7d6e0] text-[#b83b66] text-xs font-bold">Guardar ID</button>
+          <button id="connectDriveBtn" class="flex-1 btn-primary px-4 py-2 rounded-xl text-xs font-bold">Conectar Google Drive</button>
+        </div>
+        <p id="driveFeedback" class="text-xs text-[#7d5c65]"></p>
+      </div>
+
+      <div id="driveSyncControls" class="hidden border-t border-[#f7dce4] pt-4 space-y-3">
+        <div class="flex items-center justify-between text-xs font-semibold">
+          <span class="text-[#4a353b]">Sincronización en la nube</span>
+          <span id="lastSyncText" class="text-[#8c6b74]">Listo</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="pullFromDriveBtn" class="px-3 py-2 rounded-xl bg-[#fcebf0] text-[#b83b66] text-xs font-bold hover:bg-[#f7d6e0]">⬇ Cargar de Drive</button>
+          <button id="pushToDriveBtn" class="btn-primary px-3 py-2 rounded-xl text-xs font-bold">⬆ Guardar en Drive</button>
+        </div>
+      </div>
+
+      <div class="border-t border-[#f7dce4] pt-4 space-y-2">
+        <p class="text-xs font-bold uppercase tracking-wider text-[#8c6b74]">Copia de seguridad manual (.json)</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="exportJsonBtn" class="px-3 py-2 rounded-xl bg-white border border-[#f0c7d4] text-[#6b4852] text-xs font-bold hover:bg-[#fff5f7]">Descargar .json</button>
+          <label class="cursor-pointer text-center px-3 py-2 rounded-xl bg-white border border-[#f0c7d4] text-[#6b4852] text-xs font-bold hover:bg-[#fff5f7]">
+            Importar .json
+            <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
     </div>
+  </div>
 
-    <script>
-        // ===========================================================
-        // ESTADO GLOBAL Y PERSISTENCIA EN LOCALSTORAGE
-        // ===========================================================
-        const STORAGE_KEY = 'mi_rincon_de_tejido_v1';
+  <script>
+    const STORAGE_KEY = 'mi_rincon_tejido_v2';
+    const CLIENT_ID_KEY = 'mi_rincon_google_client_id';
+    const DRIVE_FILE_NAME = 'mi_rincon_datos.json';
+    const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
 
-        const DEFAULT_DATA = {
-            activeTab: 'proyectos',
-            activeProjectId: 'proj-1',
-            projectFilter: 'Todos',
-            projects: [
-                {
-                    id: 'proj-1',
-                    name: 'Jersey Nube de Algodón',
-                    technique: 'Dos agujas',
-                    status: 'En proceso',
-                    size: 'M',
-                    needle: '4.5',
-                    yarn: 'Drops Merino Extra Fine · Rosa Palo',
-                    currentRow: 14,
-                    totalRows: 120,
-                    timeSeconds: 5430, // 1h 30m 30s
-                    secondaryCounters: [
-                        { id: 'sc-1', name: 'Aumentos raglán (cada 2 v.)', count: 5 },
-                        { id: 'sc-2', name: 'Repetición motivo trenza', count: 2 }
-                    ],
-                    notes: [
-                        { id: 'n-1', row: 1, text: 'Monté 96 puntos (S: 88, M: 96, L: 104) con montaje elástico.', date: 'Hoy' },
-                        { id: 'n-2', row: 12, text: 'Cambio a agujas de 4.5 mm tras el elástico del cuello.', date: 'Hoy' }
-                    ],
-                    rawPattern: `Montar 88 (96) 104 puntos con agujas de 3.5 mm.\nTejer 10 vueltas en punto elástico 1x1.\nCambiar a agujas de 4.5 mm y colocar marcadores de raglán.\nVuelta de aumento: *tejer hasta 1 p. antes del marcador, aumento intercalado, 2 p. derecho, aumento intercalado*, repetir 4 veces.\nContinuar hasta alcanzar 22 (24) 26 cm de sisa.`,
-                    sizeHighlight: '96',
-                    steps: [
-                        { id: 'st-1', text: 'Montar 88 (96) 104 puntos con agujas de 3.5 mm.', done: true },
-                        { id: 'st-2', text: 'Tejer 10 vueltas en punto elástico 1x1.', done: true },
-                        { id: 'st-3', text: 'Cambiar a agujas de 4.5 mm y colocar marcadores de raglán.', done: true },
-                        { id: 'st-4', text: 'Vuelta de aumento: *tejer hasta 1 p. antes del marcador, aumento intercalado, 2 p. derecho, aumento intercalado*, repetir 4 veces.', done: false },
-                        { id: 'st-5', text: 'Continuar hasta alcanzar 22 (24) 26 cm de sisa.', done: false }
-                    ]
-                },
-                {
-                    id: 'proj-2',
-                    name: 'Bufanda Calada Primavera',
-                    technique: 'Crochet',
-                    status: 'En pausa',
-                    size: 'Única',
-                    needle: '4.0',
-                    yarn: 'Katia Cotton-Merino · Crudo',
-                    currentRow: 32,
-                    totalRows: 80,
-                    timeSeconds: 3200,
-                    secondaryCounters: [
-                        { id: 'sc-3', name: 'Bloques de calado', count: 8 }
-                    ],
-                    notes: [],
-                    rawPattern: '',
-                    sizeHighlight: '',
-                    steps: []
-                }
-            ],
-            yarns: [
-                { id: 'y-1', brand: 'Drops', color: 'Rosa Palo', composition: '100% Lana Merino', weight: 50, meters: 105, skeins: 6 },
-                { id: 'y-2', brand: 'Katia', color: 'Crema Suave', composition: '70% Algodón, 30% Merino', weight: 50, meters: 105, skeins: 4 }
-            ],
-            tools: [
-                { id: 't-1', type: 'Circular', size: 4.5, cable: '80 cm' },
-                { id: 't-2', type: 'Circular', size: 3.5, cable: '40 cm' },
-                { id: 't-3', type: 'Ganchillo', size: 4.0, cable: '' }
-            ]
-        };
-
-        let appData = loadData();
-        let timerInterval = null;
-        let isTimerRunning = false;
-        let currentPdfUrl = null;
-        let editorVisible = true;
-
-        function loadData() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) return JSON.parse(raw);
-            } catch (e) {
-                console.error('Error leyendo localStorage', e);
-            }
-            return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
+      projects: [
+        {
+          id: 'p1',
+          name: 'Sophie Scarf',
+          status: 'En proceso',
+          size: 'S',
+          yarn: 'Algodón prueba / DROPS',
+          needle: '3.5 mm circulares',
+          row: 12,
+          secRow: 2,
+          secLabel: 'Aumentos cada 6 vueltas',
+          seconds: 1840,
+          notes: [{ row: 6, text: 'Primer aumento del borde i-cord' }],
+          steps: [
+            { text: 'Montar 6 pts con aguja 3.5 mm', done: true },
+            { text: 'Tejer 6 vueltas en punto bobo con borde i-cord', done: true },
+            { text: 'Vuelta de aumento: aumentar 1 pt tras el borde', done: false }
+          ]
         }
-
-        function saveData(showFeedback = false) {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-                if (showFeedback) {
-                    const ind = document.getElementById('save-indicator');
-                    if (ind) {
-                        ind.classList.add('border-blush-300', 'text-berry');
-                        setTimeout(() => ind.classList.remove('border-blush-300', 'text-berry'), 700);
-                    }
-                }
-            } catch (e) {
-                console.error('Error guardando localStorage', e);
-            }
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-msg').textContent = msg;
-            toast.classList.remove('translate-y-16', 'opacity-0');
-            clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => {
-                toast.classList.add('translate-y-16', 'opacity-0');
-            }, 2200);
-        }
-
-        function formatTime(totalSec) {
-            const hrs = Math.floor(totalSec / 3600);
-            const mins = Math.floor((totalSec % 3600) / 60);
-            const secs = totalSec % 60;
-            return [hrs, mins, secs].map(v => String(v).padStart(2, '0')).join(':');
-        }
-
-        function formatTimeShort(totalSec) {
-            const hrs = Math.floor(totalSec / 3600);
-            const mins = Math.floor((totalSec % 3600) / 60);
-            if (hrs > 0) return `${hrs}h ${mins}m`;
-            return `${mins}m`;
-        }
-
-        function escapeHtml(text) {
-            const div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
-        }
-
-        // ===========================================================
-        // NAVEGACIÓN PRINCIPAL
-        // ===========================================================
-        function switchTab(tabId) {
-            appData.activeTab = tabId;
-            saveData();
-
-            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
-            const activeSec = document.getElementById(`tab-${tabId}`);
-            if (activeSec) activeSec.classList.remove('hidden');
-
-            // Desktop nav styling
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                if (btn.dataset.nav === tabId) {
-                    btn.className = 'nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 bg-white text-berry shadow-sm';
-                } else {
-                    btn.className = 'nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 text-muted hover:text-berry';
-                }
-            });
-
-            // Mobile nav styling
-            document.querySelectorAll('.mnav-btn').forEach(btn => {
-                if (btn.dataset.mnav === tabId) {
-                    btn.className = 'mnav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-bold transition-all text-berry bg-blush-50';
-                } else {
-                    btn.className = 'mnav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-semibold transition-all text-muted';
-                }
-            });
-
-            if (tabId === 'proyectos') renderProjects();
-            if (tabId === 'tejer') renderKnittingMode();
-            if (tabId === 'stash') renderStash();
-            if (tabId === 'calculadora') calculateGauge();
-
-            lucide.createIcons();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        // ===========================================================
-        // PESTAÑA 1: PROYECTOS
-        // ===========================================================
-        function setProjectFilter(filter) {
-            appData.projectFilter = filter;
-            saveData();
-            renderProjects();
-        }
-
-        function renderProjects() {
-            // Estilos de botones de filtro
-            document.querySelectorAll('.pfilter-btn').forEach(btn => {
-                if (btn.dataset.pfilter === appData.projectFilter) {
-                    btn.className = 'pfilter-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-all border bg-blush-500 text-white border-blush-500 shadow-sm';
-                } else {
-                    btn.className = 'pfilter-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-all border bg-white text-muted border-blush-200 hover:border-blush-400';
-                }
-            });
-
-            const grid = document.getElementById('projects-grid');
-            const filtered = appData.projects.filter(p => appData.projectFilter === 'Todos' || p.status === appData.projectFilter);
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-dashed border-blush-200">
-                        <p class="text-sm text-muted">No hay proyectos en esta categoría todavía.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            grid.innerHTML = filtered.map(p => {
-                const pct = p.totalRows > 0 ? Math.min(100, Math.round((p.currentRow / p.totalRows) * 100)) : 0;
-                const statusColor = p.status === 'En proceso'
-                    ? 'bg-blush-100 text-berry'
-                    : p.status === 'Terminado'
-                        ? 'bg-emerald-50 text-emerald-700'
-                        : 'bg-amber-50 text-amber-700';
-
-                return `
-                <article class="bg-white rounded-3xl p-5 shadow-card border border-blush-100 flex flex-col justify-between gap-4 hover:shadow-soft transition-all">
-                    <div>
-                        <div class="flex items-start justify-between gap-2 mb-2.5">
-                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${statusColor}">${escapeHtml(p.status)}</span>
-                            <button onclick="deleteProject('${p.id}')" title="Eliminar proyecto" class="text-muted/60 hover:text-rose-500 p-1 rounded-lg hover:bg-rose-50 transition-all">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                            </button>
-                        </div>
-                        <h3 class="font-display font-bold text-lg text-cocoa leading-snug">${escapeHtml(p.name)}</h3>
-                        <div class="flex flex-wrap items-center gap-2 mt-2 text-xs text-muted">
-                            <span class="inline-flex items-center gap-1 bg-blush-50 px-2.5 py-1 rounded-lg font-medium text-cocoa">
-                                ${escapeHtml(p.technique)}
-                            </span>
-                            <span class="inline-flex items-center gap-1 bg-blush-50 px-2.5 py-1 rounded-lg font-semibold text-berry">
-                                Talla ${escapeHtml(p.size || 'Única')}
-                            </span>
-                            ${p.needle ? `<span class="inline-flex items-center gap-1 bg-blush-50 px-2.5 py-1 rounded-lg">${escapeHtml(p.needle)} mm</span>` : ''}
-                        </div>
-                        ${p.yarn ? `<p class="text-xs text-muted mt-2.5 truncate"><i data-lucide="disc" class="w-3 h-3 inline mr-1 text-blush-400"></i>${escapeHtml(p.yarn)}</p>` : ''}
-                    </div>
-
-                    <div class="space-y-3 pt-2 border-t border-blush-50">
-                        <div>
-                            <div class="flex justify-between text-xs font-semibold mb-1.5">
-                                <span class="text-muted">Vuelta <strong class="text-cocoa">${p.currentRow}</strong>${p.totalRows ? ` / ${p.totalRows}` : ''}</span>
-                                <span class="text-berry">${p.totalRows ? `${pct}%` : formatTimeShort(p.timeSeconds)}</span>
-                            </div>
-                            ${p.totalRows ? `
-                            <div class="w-full h-2 bg-blush-100 rounded-full overflow-hidden">
-                                <div class="h-full bg-gradient-to-r from-blush-400 to-berry rounded-full" style="width:${pct}%"></div>
-                            </div>` : ''}
-                        </div>
-
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs text-muted flex items-center gap-1">
-                                <i data-lucide="clock" class="w-3.5 h-3.5 text-blush-400"></i> ${formatTimeShort(p.timeSeconds)}
-                            </span>
-                            <button onclick="openProjectInKnittingMode('${p.id}')" class="bg-blush-500 hover:bg-blush-600 text-white font-semibold text-sm px-5 py-2 rounded-xl shadow-soft transition-all inline-flex items-center gap-1.5">
-                                Tejer <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                            </button>
-                        </div>
-                    </div>
-                </article>
-                `;
-            }).join('');
-            lucide.createIcons();
-        }
-
-        function openProjectModal() {
-            const modal = document.getElementById('project-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeProjectModal() {
-            const modal = document.getElementById('project-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function saveNewProject(e) {
-            e.preventDefault();
-            const fd = new FormData(e.target);
-            const newProj = {
-                id: 'proj-' + Date.now(),
-                name: fd.get('name').trim(),
-                technique: fd.get('technique'),
-                status: fd.get('status'),
-                size: fd.get('size').trim() || 'Única',
-                needle: fd.get('needle').trim(),
-                yarn: fd.get('yarn').trim(),
-                currentRow: 0,
-                totalRows: parseInt(fd.get('totalRows')) || 0,
-                timeSeconds: 0,
-                secondaryCounters: [],
-                notes: [],
-                rawPattern: '',
-                sizeHighlight: '',
-                steps: []
-            };
-            appData.projects.unshift(newProj);
-            appData.activeProjectId = newProj.id;
-            saveData(true);
-            e.target.reset();
-            closeProjectModal();
-            renderProjects();
-            showToast('Proyecto creado');
-        }
-
-        function deleteProject(id) {
-            appData.projects = appData.projects.filter(p => p.id !== id);
-            if (appData.activeProjectId === id) {
-                appData.activeProjectId = appData.projects[0]?.id || null;
-            }
-            saveData(true);
-            renderProjects();
-            showToast('Proyecto eliminado');
-        }
-
-        function openProjectInKnittingMode(id) {
-            stopTimerIfRunning();
-            appData.activeProjectId = id;
-            saveData();
-            switchTab('tejer');
-        }
-
-        // ===========================================================
-        // PESTAÑA 2: MODO TEJIDO
-        // ===========================================================
-        function getActiveProject() {
-            return appData.projects.find(p => p.id === appData.activeProjectId) || null;
-        }
-
-        function renderKnittingMode() {
-            const proj = getActiveProject();
-            const header = document.getElementById('knitting-header');
-            const empty = document.getElementById('knitting-empty');
-            const workspace = document.getElementById('knitting-workspace');
-
-            if (!proj) {
-                header.classList.add('hidden');
-                workspace.classList.add('hidden');
-                empty.classList.remove('hidden');
-                return;
-            }
-
-            header.classList.remove('hidden');
-            workspace.classList.remove('hidden');
-            empty.classList.add('hidden');
-
-            // Cabecera
-            header.innerHTML = `
-                <div class="flex items-start sm:items-center gap-3">
-                    <button onclick="switchTab('proyectos')" class="p-2.5 rounded-2xl bg-blush-50 hover:bg-blush-100 text-berry transition-all shrink-0" title="Volver a Proyectos">
-                        <i data-lucide="arrow-left" class="w-5 h-5"></i>
-                    </button>
-                    <div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <h2 class="font-display font-bold text-xl sm:text-2xl text-cocoa">${escapeHtml(proj.name)}</h2>
-                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-blush-500 text-white shadow-sm">
-                                Talla ${escapeHtml(proj.size || 'Única')}
-                            </span>
-                        </div>
-                        <p class="text-xs text-muted mt-0.5">${escapeHtml(proj.technique)}${proj.needle ? ` · ${escapeHtml(proj.needle)} mm` : ''}${proj.yarn ? ` · ${escapeHtml(proj.yarn)}` : ''}</p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-2 self-end sm:self-center">
-                    <select onchange="changeProjectStatus(this.value)" class="bg-blush-50 border border-blush-200 rounded-xl px-3 py-2 text-xs font-semibold text-berry focus:outline-none focus:ring-2 focus:ring-blush-300">
-                        <option value="En proceso" ${proj.status === 'En proceso' ? 'selected' : ''}>En proceso</option>
-                        <option value="En pausa" ${proj.status === 'En pausa' ? 'selected' : ''}>En pausa</option>
-                        <option value="Terminado" ${proj.status === 'Terminado' ? 'selected' : ''}>Terminado</option>
-                    </select>
-                </div>
-            `;
-
-            // Contador principal
-            document.getElementById('main-row-count').textContent = proj.currentRow;
-            document.getElementById('note-row-badge').textContent = `Vuelta ${proj.currentRow}`;
-            const targetEl = document.getElementById('main-row-target');
-            const progWrap = document.getElementById('main-progress-wrap');
-            if (proj.totalRows > 0) {
-                const pct = Math.min(100, Math.round((proj.currentRow / proj.totalRows) * 100));
-                targetEl.textContent = `de ${proj.totalRows} vueltas estimadas`;
-                progWrap.classList.remove('hidden');
-                document.getElementById('main-progress-pct').textContent = `${pct}%`;
-                document.getElementById('main-progress-bar').style.width = `${pct}%`;
-            } else {
-                targetEl.textContent = 'Vuelta actual';
-                progWrap.classList.add('hidden');
-            }
-
-            // Temporizador
-            document.getElementById('timer-display').textContent = formatTime(proj.timeSeconds);
-
-            // Contadores secundarios
-            renderSecondaryCounters(proj);
-
-            // Notas por vuelta
-            renderRowNotes(proj);
-
-            // Guía de pasos
-            document.getElementById('pattern-raw-text').value = proj.rawPattern || '';
-            document.getElementById('size-highlight-input').value = proj.sizeHighlight || '';
-            renderPatternSteps(proj);
-
-            lucide.createIcons();
-        }
-
-        function changeProjectStatus(newStatus) {
-            const proj = getActiveProject();
-            if (!proj) return;
-            proj.status = newStatus;
-            saveData(true);
-            showToast(`Estado: ${newStatus}`);
-        }
-
-        function changeMainCounter(delta) {
-            const proj = getActiveProject();
-            if (!proj) return;
-            proj.currentRow = Math.max(0, proj.currentRow + delta);
-            saveData(true);
-            renderKnittingMode();
-        }
-
-        function resetMainCounter() {
-            const proj = getActiveProject();
-            if (!proj) return;
-            proj.currentRow = 0;
-            saveData(true);
-            renderKnittingMode();
-            showToast('Contador reiniciado a 0');
-        }
-
-        // Contadores secundarios
-        function renderSecondaryCounters(proj) {
-            const list = document.getElementById('secondary-counters-list');
-            if (!proj.secondaryCounters || proj.secondaryCounters.length === 0) {
-                list.innerHTML = `<p class="text-xs text-muted text-center py-2">Añade un contador para seguir menguados o repeticiones.</p>`;
-                return;
-            }
-            list.innerHTML = proj.secondaryCounters.map(sc => `
-                <div class="flex items-center justify-between gap-2 bg-blush-50/70 rounded-2xl px-3.5 py-2.5 border border-blush-100">
-                    <div class="min-w-0">
-                        <p class="text-xs font-semibold text-cocoa truncate">${escapeHtml(sc.name)}</p>
-                    </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <button onclick="changeSecondaryCounter('${sc.id}', -1)" class="w-8 h-8 rounded-xl bg-white border border-blush-200 hover:bg-blush-100 text-berry font-bold flex items-center justify-center">−</button>
-                        <span class="w-8 text-center font-display font-bold text-lg text-berry tabular-nums">${sc.count}</span>
-                        <button onclick="changeSecondaryCounter('${sc.id}', 1)" class="w-8 h-8 rounded-xl bg-blush-500 hover:bg-blush-600 text-white font-bold flex items-center justify-center">+</button>
-                        <button onclick="deleteSecondaryCounter('${sc.id}')" class="p-1.5 text-muted/60 hover:text-rose-500 ml-1" title="Eliminar">
-                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function addSecondaryCounter() {
-            const proj = getActiveProject();
-            const input = document.getElementById('new-sec-counter-name');
-            const name = input.value.trim();
-            if (!proj || !name) return;
-            proj.secondaryCounters.push({ id: 'sc-' + Date.now(), name, count: 0 });
-            input.value = '';
-            saveData(true);
-            renderKnittingMode();
-        }
-
-        function changeSecondaryCounter(id, delta) {
-            const proj = getActiveProject();
-            if (!proj) return;
-            const sc = proj.secondaryCounters.find(x => x.id === id);
-            if (sc) sc.count = Math.max(0, sc.count + delta);
-            saveData(true);
-            renderKnittingMode();
-        }
-
-        function deleteSecondaryCounter(id) {
-            const proj = getActiveProject();
-            if (!proj) return;
-            proj.secondaryCounters = proj.secondaryCounters.filter(x => x.id !== id);
-            saveData(true);
-            renderKnittingMode();
-        }
-
-        // Temporizador
-        function toggleTimer() {
-            const proj = getActiveProject();
-            if (!proj) return;
-            if (isTimerRunning) {
-                stopTimerIfRunning();
-                saveData(true);
-                showToast('Tiempo guardado');
-            } else {
-                isTimerRunning = true;
-                document.getElementById('timer-toggle-btn').innerHTML = `<i data-lucide="pause" class="w-4 h-4"></i> Pausar`;
-                const badge = document.getElementById('timer-status-badge');
-                badge.textContent = 'En marcha';
-                badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700';
-                lucide.createIcons();
-
-                timerInterval = setInterval(() => {
-                    const p = getActiveProject();
-                    if (!p) return stopTimerIfRunning();
-                    p.timeSeconds++;
-                    document.getElementById('timer-display').textContent = formatTime(p.timeSeconds);
-                    if (p.timeSeconds % 10 === 0) saveData();
-                }, 1000);
-            }
-        }
-
-        function stopTimerIfRunning() {
-            if (timerInterval) {
-                clearInterval(timerInterval);
-                timerInterval = null;
-            }
-            isTimerRunning = false;
-            const btn = document.getElementById('timer-toggle-btn');
-            const badge = document.getElementById('timer-status-badge');
-            if (btn) btn.innerHTML = `<i data-lucide="play" class="w-4 h-4"></i> Iniciar`;
-            if (badge) {
-                badge.textContent = 'En pausa';
-                badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blush-50 text-muted';
-            }
-            lucide.createIcons();
-        }
-
-        function saveTimerSnapshot() {
-            saveData(true);
-            showToast('Tiempo guardado en el proyecto');
-        }
-
-        // Notas por vuelta
-        function renderRowNotes(proj) {
-            const list = document.getElementById('row-notes-list');
-            if (!proj.notes || proj.notes.length === 0) {
-                list.innerHTML = `<p class="text-xs text-muted text-center py-2">Tus notas aparecerán etiquetadas con la vuelta actual.</p>`;
-                return;
-            }
-            list.innerHTML = proj.notes.map(n => `
-                <div class="flex items-start justify-between gap-2 bg-blush-50/50 rounded-2xl p-3 border border-blush-100">
-                    <div class="text-xs leading-relaxed">
-                        <span class="font-bold text-berry">Vuelta ${n.row}:</span>
-                        <span class="text-cocoa">${escapeHtml(n.text)}</span>
-                    </div>
-                    <button onclick="deleteRowNote('${n.id}')" class="text-muted/60 hover:text-rose-500 p-1 shrink-0" title="Borrar nota">
-                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                    </button>
-                </div>
-            `).join('');
-        }
-
-        function addRowNote() {
-            const proj = getActiveProject();
-            const input = document.getElementById('new-note-input');
-            const text = input.value.trim();
-            if (!proj || !text) return;
-            proj.notes.unshift({
-                id: 'n-' + Date.now(),
-                row: proj.currentRow,
-                text,
-                date: new Date().toLocaleDateString('es-ES')
-            });
-            input.value = '';
-            saveData(true);
-            renderKnittingMode();
-            showToast(`Nota guardada en Vuelta ${proj.currentRow}`);
-        }
-
-        function deleteRowNote(id) {
-            const proj = getActiveProject();
-            if (!proj) return;
-            proj.notes = proj.notes.filter(n => n.id !== id);
-            saveData(true);
-            renderKnittingMode();
-        }
-
-        // Patrón y Guía paso a paso
-        function switchPatternView(view) {
-            const guideView = document.getElementById('pattern-guide-view');
-            const pdfView = document.getElementById('pattern-pdf-view');
-            const gBtn = document.getElementById('pview-guide-btn');
-            const pBtn = document.getElementById('pview-pdf-btn');
-            const hlWrap = document.getElementById('size-highlight-wrap');
-
-            if (view === 'guide') {
-                guideView.classList.remove('hidden');
-                pdfView.classList.add('hidden');
-                hlWrap.classList.remove('hidden');
-                gBtn.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-white text-berry shadow-sm';
-                pBtn.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 text-muted hover:text-berry';
-            } else {
-                guideView.classList.add('hidden');
-                pdfView.classList.remove('hidden');
-                hlWrap.classList.add('hidden');
-                pBtn.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-white text-berry shadow-sm';
-                gBtn.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 text-muted hover:text-berry';
-            }
-        }
-
-        function togglePatternEditor() {
-            editorVisible = !editorVisible;
-            const body = document.getElementById('pattern-editor-body');
-            const btn = document.getElementById('toggle-editor-btn');
-            body.classList.toggle('hidden', !editorVisible);
-            btn.textContent = editorVisible ? 'Ocultar editor' : 'Mostrar editor';
-        }
-
-        function convertPatternToSteps() {
-            const proj = getActiveProject();
-            if (!proj) return;
-            const raw = document.getElementById('pattern-raw-text').value;
-            proj.rawPattern = raw;
-            const lines = raw.split(/\n+/).map(l => l.trim()).filter(l => l.length > 0);
-            proj.steps = lines.map((text, idx) => ({
-                id: 'st-' + Date.now() + '-' + idx,
-                text,
-                done: false
-            }));
-            saveData(true);
-            renderPatternSteps(proj);
-            showToast(`${proj.steps.length} pasos creados`);
-        }
-
-        function updateSizeHighlight(val) {
-            const proj = getActiveProject();
-            if (!proj) return;
-            proj.sizeHighlight = val;
-            saveData();
-            renderPatternSteps(proj);
-        }
-
-        function formatStepWithHighlight(text, term) {
-            const safe = escapeHtml(text);
-            const cleanTerm = (term || '').trim();
-            if (!cleanTerm) return safe;
-            const escapedTerm = cleanTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            const regex = new RegExp(`(${escapedTerm})`, 'gi');
-            return safe.replace(regex, `<mark class="size-highlight">$1</mark>`);
-        }
-
-        function renderPatternSteps(proj) {
-            const list = document.getElementById('pattern-steps-list');
-            const progWrap = document.getElementById('steps-progress-wrap');
-
-            if (!proj.steps || proj.steps.length === 0) {
-                progWrap.classList.add('hidden');
-                list.innerHTML = `<p class="text-xs text-muted text-center py-6">Pega arriba el texto de tu patrón y pulsa <strong>"Convertir en pasos"</strong> para crear una lista interactiva.</p>`;
-                return;
-            }
-
-            const doneCount = proj.steps.filter(s => s.done).length;
-            const pct = Math.round((doneCount / proj.steps.length) * 100);
-            progWrap.classList.remove('hidden');
-            document.getElementById('steps-progress-label').textContent = `${doneCount} de ${proj.steps.length} pasos completados`;
-            document.getElementById('steps-progress-pct').textContent = `${pct}%`;
-            document.getElementById('steps-progress-bar').style.width = `${pct}%`;
-
-            list.innerHTML = proj.steps.map((s, idx) => `
-                <label class="flex items-start gap-3 p-3.5 rounded-2xl border transition-all cursor-pointer select-none ${s.done ? 'bg-blush-50/60 border-blush-100 opacity-75' : 'bg-white border-blush-200/70 hover:border-blush-300 shadow-xs'}">
-                    <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleStepDone('${s.id}')" class="mt-0.5 w-5 h-5 rounded-md accent-blush-500 cursor-pointer shrink-0">
-                    <div class="text-sm leading-relaxed ${s.done ? 'line-through text-muted' : 'text-cocoa'}">
-                        <span class="text-[11px] font-bold text-blush-400 mr-1.5">#${idx + 1}</span>
-                        ${formatStepWithHighlight(s.text, proj.sizeHighlight)}
-                    </div>
-                </label>
-            `).join('');
-        }
-
-        function toggleStepDone(stepId) {
-            const proj = getActiveProject();
-            if (!proj) return;
-            const st = proj.steps.find(x => x.id === stepId);
-            if (st) st.done = !st.done;
-            saveData(true);
-            renderPatternSteps(proj);
-        }
-
-        // Visor PDF local
-        function handlePdfUpload(e) {
-            const file = e.target.files?.[0];
-            if (!file) return;
-            if (currentPdfUrl) URL.revokeObjectURL(currentPdfUrl);
-            currentPdfUrl = URL.createObjectURL(file);
-            document.getElementById('pdf-file-name').textContent = file.name;
-            document.getElementById('pdf-viewer-container').innerHTML = `
-                <iframe src="${currentPdfUrl}" class="w-full h-full border-0" title="Visor de PDF"></iframe>
-            `;
-            showToast('PDF cargado en paralelo');
-        }
-
-        // ===========================================================
-        // PESTAÑA 3: MI STASH
-        // ===========================================================
-        function switchStashSubtab(sub) {
-            const lanasView = document.getElementById('stash-lanas-view');
-            const agujasView = document.getElementById('stash-agujas-view');
-            const lBtn = document.getElementById('stash-tab-lanas');
-            const aBtn = document.getElementById('stash-tab-agujas');
-
-            if (sub === 'lanas') {
-                lanasView.classList.remove('hidden');
-                agujasView.classList.add('hidden');
-                lBtn.className = 'px-5 py-2 rounded-xl text-sm font-semibold transition-all bg-blush-500 text-white shadow-soft';
-                aBtn.className = 'px-5 py-2 rounded-xl text-sm font-semibold transition-all text-muted hover:text-berry';
-            } else {
-                lanasView.classList.add('hidden');
-                agujasView.classList.remove('hidden');
-                aBtn.className = 'px-5 py-2 rounded-xl text-sm font-semibold transition-all bg-blush-500 text-white shadow-soft';
-                lBtn.className = 'px-5 py-2 rounded-xl text-sm font-semibold transition-all text-muted hover:text-berry';
-            }
-        }
-
-        function renderStash() {
-            // Lanas
-            const yGrid = document.getElementById('yarns-grid');
-            if (appData.yarns.length === 0) {
-                yGrid.innerHTML = `<div class="col-span-full text-center text-sm text-muted py-8 bg-white rounded-3xl border border-dashed border-blush-200">Tu inventario de lanas está vacío.</div>`;
-            } else {
-                yGrid.innerHTML = appData.yarns.map(y => `
-                    <div class="bg-white rounded-3xl p-5 shadow-card border border-blush-100 flex flex-col justify-between gap-3">
-                        <div class="flex items-start justify-between gap-2">
-                            <div>
-                                <p class="text-[11px] font-bold uppercase tracking-wider text-blush-500">${escapeHtml(y.brand)}</p>
-                                <h4 class="font-display font-bold text-lg text-cocoa">${escapeHtml(y.color)}</h4>
-                                ${y.composition ? `<p class="text-xs text-muted mt-0.5">${escapeHtml(y.composition)}</p>` : ''}
-                            </div>
-                            <button onclick="deleteYarn('${y.id}')" class="text-muted/60 hover:text-rose-500 p-1.5 rounded-lg hover:bg-rose-50 transition-all" title="Eliminar">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                            </button>
-                        </div>
-
-                        <div class="flex flex-wrap gap-2 text-xs text-muted">
-                            ${y.weight ? `<span class="bg-blush-50 px-2.5 py-1 rounded-lg">${y.weight} g</span>` : ''}
-                            ${y.meters ? `<span class="bg-blush-50 px-2.5 py-1 rounded-lg">${y.meters} m</span>` : ''}
-                        </div>
-
-                        <div class="flex items-center justify-between pt-3 border-t border-blush-50">
-                            <span class="text-xs font-semibold text-muted">Ovillos disponibles</span>
-                            <div class="flex items-center gap-2">
-                                <button onclick="changeYarnSkeins('${y.id}', -1)" class="w-8 h-8 rounded-xl bg-blush-100 hover:bg-blush-200 text-berry font-bold flex items-center justify-center">−</button>
-                                <span class="w-7 text-center font-display font-bold text-lg text-berry tabular-nums">${y.skeins}</span>
-                                <button onclick="changeYarnSkeins('${y.id}', 1)" class="w-8 h-8 rounded-xl bg-blush-500 hover:bg-blush-600 text-white font-bold flex items-center justify-center">+</button>
-                            </div>
-                        </div>
-                    </div>
-                `).join('');
-            }
-
-            // Agujas y ganchillos
-            const tGrid = document.getElementById('tools-grid');
-            if (appData.tools.length === 0) {
-                tGrid.innerHTML = `<div class="col-span-full text-center text-sm text-muted py-8 bg-white rounded-3xl border border-dashed border-blush-200">Añade tus agujas y ganchillos para no comprar repetidos.</div>`;
-            } else {
-                tGrid.innerHTML = appData.tools.map(t => `
-                    <div class="bg-white rounded-3xl p-4 shadow-card border border-blush-100 flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-3">
-                            <div class="w-11 h-11 rounded-2xl bg-blush-100 text-berry font-display font-bold flex items-center justify-center text-sm shrink-0">
-                                ${t.size}
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-sm text-cocoa">${escapeHtml(t.type)} · ${t.size} mm</h4>
-                                <p class="text-xs text-muted">${t.cable ? `Cable: ${escapeHtml(t.cable)}` : 'Sin cable'}</p>
-                            </div>
-                        </div>
-                        <button onclick="deleteTool('${t.id}')" class="text-muted/60 hover:text-rose-500 p-2 rounded-xl hover:bg-rose-50 transition-all" title="Eliminar">
-                            <i data-lucide="trash-2" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                `).join('');
-            }
-            lucide.createIcons();
-        }
-
-        function addYarn(e) {
-            e.preventDefault();
-            const fd = new FormData(e.target);
-            appData.yarns.unshift({
-                id: 'y-' + Date.now(),
-                brand: fd.get('brand').trim(),
-                color: fd.get('color').trim(),
-                composition: fd.get('composition').trim(),
-                weight: fd.get('weight') ? parseInt(fd.get('weight')) : null,
-                meters: fd.get('meters') ? parseInt(fd.get('meters')) : null,
-                skeins: parseInt(fd.get('skeins')) || 0
-            });
-            saveData(true);
-            e.target.reset();
-            renderStash();
-            showToast('Lana añadida al stash');
-        }
-
-        function changeYarnSkeins(id, delta) {
-            const y = appData.yarns.find(x => x.id === id);
-            if (!y) return;
-            y.skeins = Math.max(0, y.skeins + delta);
-            saveData(true);
-            renderStash();
-        }
-
-        function deleteYarn(id) {
-            appData.yarns = appData.yarns.filter(x => x.id !== id);
-            saveData(true);
-            renderStash();
-            showToast('Lana eliminada');
-        }
-
-        function addTool(e) {
-            e.preventDefault();
-            const fd = new FormData(e.target);
-            appData.tools.unshift({
-                id: 't-' + Date.now(),
-                type: fd.get('type'),
-                size: parseFloat(fd.get('size')),
-                cable: fd.get('cable').trim()
-            });
-            saveData(true);
-            e.target.reset();
-            renderStash();
-            showToast('Herramienta añadida');
-        }
-
-        function deleteTool(id) {
-            appData.tools = appData.tools.filter(x => x.id !== id);
-            saveData(true);
-            renderStash();
-            showToast('Herramienta eliminada');
-        }
-
-        // ===========================================================
-        // PESTAÑA 4: CALCULADORA DE MUESTRA
-        // ===========================================================
-        function calculateGauge() {
-            const sts10 = parseFloat(document.getElementById('calc-sts').value) || 0;
-            const rows10 = parseFloat(document.getElementById('calc-rows').value) || 0;
-            const width = parseFloat(document.getElementById('calc-width').value) || 0;
-            const length = parseFloat(document.getElementById('calc-length').value) || 0;
-
-            const stsPerCm = sts10 / 10;
-            const rowsPerCm = rows10 / 10;
-
-            document.getElementById('calc-result-sts').textContent = Math.round(stsPerCm * width);
-            document.getElementById('calc-result-rows').textContent = Math.round(rowsPerCm * length);
-            document.getElementById('calc-sts-per-cm').textContent = `${stsPerCm.toFixed(2)} puntos / cm`;
-            document.getElementById('calc-rows-per-cm').textContent = `${rowsPerCm.toFixed(2)} vueltas / cm`;
-        }
-
-        // ===========================================================
-        // INICIALIZACIÓN
-        // ===========================================================
-        window.addEventListener('DOMContentLoaded', () => {
-            switchTab(appData.activeTab || 'proyectos');
-            calculateGauge();
+      ],
+      yarns: [],
+      tools: [],
+      activeProjectId: 'p1'
+    };
+
+    let currentFilter = 'todos';
+    let timerInterval = null;
+    let tokenClient = null;
+    let accessToken = null;
+    let driveFileId = null;
+
+    function saveLocal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function formatTime(sec) {
+      const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function getActiveProject() {
+      return state.projects.find(p => p.id === state.activeProjectId) || state.projects[0] || null;
+    }
+
+    // Navegación
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+        document.getElementById(`tab-${target}`).classList.remove('hidden');
+        document.querySelectorAll('.nav-btn').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('text-[#7d5c65]');
         });
-    </script>
+        document.querySelectorAll(`.nav-btn[data-tab="${target}"]`).forEach(b => {
+          b.classList.add('tab-active');
+          b.classList.remove('text-[#7d5c65]');
+        });
+        if (target === 'tejido') renderActiveProject();
+      });
+    });
+
+    // Filtros Proyectos
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'filter-btn bg-white border border-[#f2cfd9] text-[#6b4852] hover:bg-[#fcebf0] px-4 py-1.5 rounded-full text-sm font-semibold transition';
+        });
+        btn.className = 'filter-btn bg-[#d4567f] text-white px-4 py-1.5 rounded-full text-sm font-semibold transition';
+        renderProjects();
+      });
+    });
+
+    function renderProjects() {
+      const grid = document.getElementById('projectsGrid');
+      const list = state.projects.filter(p => currentFilter === 'todos' || p.status === currentFilter);
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full border-2 border-dashed border-[#f2cfd9] rounded-3xl p-10 text-center text-[#8c6b74] text-sm">No hay proyectos en esta categoría todavía.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(p => {
+        const doneCount = p.steps.filter(s => s.done).length;
+        const pct = p.steps.length ? Math.round((doneCount / p.steps.length) * 100) : 0;
+        return `
+          <div class="glass-card rounded-3xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-extrabold text-lg text-[#4a353b]">${p.name}</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#fcebf0] text-[#b83b66] shrink-0">${p.status}</span>
+              </div>
+              <p class="text-xs text-[#7d5c65]">🧶 ${p.yarn || 'Sin lana'} · 🪡 ${p.needle || 'Sin agujas'} ${p.size ? `· Talla <b>${p.size}</b>` : ''}</p>
+              <div class="flex items-center justify-between text-xs font-bold text-[#8c6b74] pt-1">
+                <span>Vuelta ${p.row}</span>
+                <span>${pct}% guía</span>
+              </div>
+              <div class="w-full h-2 bg-[#fcebf0] rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-[#f18cae] to-[#d4567f]" style="width:${pct}%"></div>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="openProjectInKnitting('${p.id}')" class="flex-1 btn-primary py-2 rounded-xl text-xs font-bold">Tejer</button>
+              <button onclick="deleteProject('${p.id}')" class="px-3 py-2 rounded-xl bg-[#fcebf0] text-[#9e2a52] text-xs font-bold hover:bg-[#f7d6e0]">🗑️</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    window.openProjectInKnitting = (id) => {
+      state.activeProjectId = id;
+      saveLocal();
+      document.querySelector('.nav-btn[data-tab="tejido"]').click();
+    };
+
+    window.deleteProject = (id) => {
+      if (!confirm('¿Eliminar este proyecto?')) return;
+      state.projects = state.projects.filter(p => p.id !== id);
+      if (state.activeProjectId === id) state.activeProjectId = state.projects[0]?.id || null;
+      saveLocal();
+      renderProjects();
+    };
+
+    // Modal Nuevo Proyecto
+    document.getElementById('newProjectBtn').onclick = () => document.getElementById('projectModal').classList.remove('hidden');
+    document.getElementById('closeProjectModalBtn').onclick = () => document.getElementById('projectModal').classList.add('hidden');
+    document.getElementById('projectForm').onsubmit = (e) => {
+      e.preventDefault();
+      const newP = {
+        id: 'p_' + Date.now(),
+        name: document.getElementById('projName').value.trim(),
+        status: document.getElementById('projStatus').value,
+        size: document.getElementById('projSize').value.trim(),
+        yarn: document.getElementById('projYarn').value.trim(),
+        needle: document.getElementById('projNeedle').value.trim(),
+        row: 0,
+        secRow: 0,
+        secLabel: 'Repeticiones / Aumentos',
+        seconds: 0,
+        notes: [],
+        steps: []
+      };
+      state.projects.unshift(newP);
+      state.activeProjectId = newP.id;
+      saveLocal();
+      e.target.reset();
+      document.getElementById('projectModal').classList.add('hidden');
+      renderProjects();
+    };
+
+    // Modo Tejido
+    function renderActiveProject() {
+      const sel = document.getElementById('activeProjectSelect');
+      sel.innerHTML = state.projects.map(p => `<option value="${p.id}" ${p.id === state.activeProjectId ? 'selected' : ''}>${p.name}</option>`).join('');
+      const p = getActiveProject();
+      if (!p) return;
+      document.getElementById('activeSizeInput').value = p.size || '';
+      document.getElementById('mainCounterValue').textContent = p.row;
+      document.getElementById('secCounterValue').textContent = p.secRow;
+      document.getElementById('secCounterLabel').value = p.secLabel || 'Repeticiones / Aumentos';
+      document.getElementById('timerDisplay').textContent = formatTime(p.seconds || 0);
+      renderNotes(p);
+      renderSteps(p);
+    }
+
+    document.getElementById('activeProjectSelect').onchange = (e) => {
+      state.activeProjectId = e.target.value;
+      saveLocal();
+      renderActiveProject();
+    };
+    document.getElementById('activeSizeInput').oninput = (e) => {
+      const p = getActiveProject(); if (!p) return;
+      p.size = e.target.value.trim(); saveLocal(); renderSteps(p);
+    };
+    document.getElementById('mainPlusBtn').onclick = () => { const p = getActiveProject(); if (!p) return; p.row++; saveLocal(); renderActiveProject(); };
+    document.getElementById('mainMinusBtn').onclick = () => { const p = getActiveProject(); if (!p || p.row <= 0) return; p.row--; saveLocal(); renderActiveProject(); };
+    document.getElementById('resetMainCounterBtn').onclick = () => { const p = getActiveProject(); if (!p) return; p.row = 0; saveLocal(); renderActiveProject(); };
+    document.getElementById('secPlusBtn').onclick = () => { const p = getActiveProject(); if (!p) return; p.secRow++; saveLocal(); renderActiveProject(); };
+    document.getElementById('secMinusBtn').onclick = () => { const p = getActiveProject(); if (!p || p.secRow <= 0) return; p.secRow--; saveLocal(); renderActiveProject(); };
+    document.getElementById('resetSecCounterBtn').onclick = () => { const p = getActiveProject(); if (!p) return; p.secRow = 0; saveLocal(); renderActiveProject(); };
+    document.getElementById('secCounterLabel').oninput = (e) => { const p = getActiveProject(); if (!p) return; p.secLabel = e.target.value; saveLocal(); };
+
+    // Cronómetro
+    document.getElementById('timerToggleBtn').onclick = () => {
+      const p = getActiveProject(); if (!p) return;
+      const btn = document.getElementById('timerToggleBtn');
+      if (timerInterval) {
+        clearInterval(timerInterval); timerInterval = null; btn.textContent = 'Iniciar';
+      } else {
+        btn.textContent = 'Pausar';
+        timerInterval = setInterval(() => {
+          p.seconds = (p.seconds || 0) + 1;
+          document.getElementById('timerDisplay').textContent = formatTime(p.seconds);
+          saveLocal();
+        }, 1000);
+      }
+    };
+    document.getElementById('timerResetBtn').onclick = () => {
+      const p = getActiveProject(); if (!p) return;
+      p.seconds = 0; saveLocal(); document.getElementById('timerDisplay').textContent = formatTime(0);
+    };
+
+    // Notas
+    function renderNotes(p) {
+      const ul = document.getElementById('notesList');
+      if (!p.notes.length) { ul.innerHTML = `<li class="text-xs text-[#8c6b74]">Sin notas aún.</li>`; return; }
+      ul.innerHTML = p.notes.map((n, i) => `
+        <li class="flex items-start justify-between gap-2 bg-[#fff5f7] px-3 py-2 rounded-xl border border-[#f5d0dc]">
+          <span><b class="text-[#b83b66]">V${n.row}:</b> ${n.text}</span>
+          <button onclick="deleteNote(${i})" class="text-xs text-[#9e6f7d] hover:text-[#b83b66]">✕</button>
+        </li>`).join('');
+    }
+    document.getElementById('addNoteBtn').onclick = () => {
+      const p = getActiveProject(); if (!p) return;
+      const inp = document.getElementById('noteInput');
+      if (!inp.value.trim()) return;
+      p.notes.unshift({ row: p.row, text: inp.value.trim() });
+      inp.value = ''; saveLocal(); renderNotes(p);
+    };
+    window.deleteNote = (i) => { const p = getActiveProject(); if (!p) return; p.notes.splice(i, 1); saveLocal(); renderNotes(p); };
+
+    // PDF local
+    document.getElementById('pdfFileInput').onchange = (e) => {
+      const file = e.target.files[0]; if (!file) return;
+      const url = URL.createObjectURL(file);
+      document.getElementById('pdfFrame').src = url;
+      document.getElementById('pdfViewerContainer').classList.remove('hidden');
+      document.getElementById('pdfHint').textContent = `Mostrando: ${file.name}`;
+    };
+
+    // Pasos del patrón
+    document.getElementById('toggleParserBtn').onclick = () => document.getElementById('parserBox').classList.toggle('hidden');
+    document.getElementById('parsePatternBtn').onclick = () => {
+      const p = getActiveProject(); if (!p) return;
+      const lines = document.getElementById('patternTextInput').value.split('\n').map(l => l.trim()).filter(Boolean);
+      p.steps = lines.map(text => ({ text, done: false }));
+      saveLocal(); renderSteps(p); document.getElementById('parserBox').classList.add('hidden');
+    };
+    function highlightSize(text, size) {
+      if (!size) return text;
+      const regex = new RegExp(`\\b(${size.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})\\b`, 'gi');
+      return text.replace(regex, '<span class="size-highlight">$1</span>');
+    }
+    function renderSteps(p) {
+      const ul = document.getElementById('stepsList');
+      if (!p.steps.length) { ul.innerHTML = `<li class="text-xs text-[#8c6b74]">Pulsa «Pegar / Editar patrón» para crear tu lista de pasos.</li>`; return; }
+      ul.innerHTML = p.steps.map((s, i) => `
+        <li onclick="toggleStep(${i})" class="cursor-pointer flex items-start gap-2.5 px-3 py-2 rounded-xl border ${s.done ? 'bg-[#f4f8f5] border-[#cde5d6] opacity-70 line-through' : 'bg-[#fff5f7] border-[#f5d0dc]'} text-sm transition">
+          <input type="checkbox" ${s.done ? 'checked' : ''} class="mt-1 accent-[#d4567f]" />
+          <span>${highlightSize(s.text, p.size)}</span>
+        </li>`).join('');
+    }
+    window.toggleStep = (i) => { const p = getActiveProject(); if (!p) return; p.steps[i].done = !p.steps[i].done; saveLocal(); renderSteps(p); renderProjects(); };
+
+    // Stash
+    function renderStash() {
+      const yUl = document.getElementById('yarnList');
+      yUl.innerHTML = state.yarns.length ? state.yarns.map((y, i) => `
+        <li class="flex items-center justify-between bg-[#fff5f7] px-3.5 py-2.5 rounded-xl border border-[#f5d0dc] text-sm">
+          <div><b>${y.brand}</b> — ${y.color} <span class="text-xs text-[#8c6b74]">(${y.weight || '-'} · ${y.qty} ov.)</span></div>
+          <button onclick="deleteYarn(${i})" class="text-xs text-[#9e2a52]">🗑️</button>
+        </li>`).join('') : `<li class="text-xs text-[#8c6b74]">Sin lanas añadidas.</li>`;
+
+      const tUl = document.getElementById('toolList');
+      tUl.innerHTML = state.tools.length ? state.tools.map((t, i) => `
+        <li class="flex items-center justify-between bg-[#fff5f7] px-3.5 py-2.5 rounded-xl border border-[#f5d0dc] text-sm">
+          <div><b>${t.type}</b> — ${t.size} <span class="text-xs text-[#8c6b74]">${t.note || ''}</span></div>
+          <button onclick="deleteTool(${i})" class="text-xs text-[#9e2a52]">🗑️</button>
+        </li>`).join('') : `<li class="text-xs text-[#8c6b74]">Sin herramientas añadidas.</li>`;
+    }
+    document.getElementById('yarnForm').onsubmit = (e) => {
+      e.preventDefault();
+      state.yarns.unshift({
+        brand: document.getElementById('yarnBrand').value.trim(),
+        color: document.getElementById('yarnColor').value.trim(),
+        weight: document.getElementById('yarnWeight').value.trim(),
+        qty: document.getElementById('yarnQty').value || 1
+      });
+      saveLocal(); e.target.reset(); renderStash();
+    };
+    window.deleteYarn = (i) => { state.yarns.splice(i, 1); saveLocal(); renderStash(); };
+
+    document.getElementById('toolForm').onsubmit = (e) => {
+      e.preventDefault();
+      state.tools.unshift({
+        type: document.getElementById('toolType').value.trim(),
+        size: document.getElementById('toolSize').value.trim(),
+        note: document.getElementById('toolNote').value.trim()
+      });
+      saveLocal(); e.target.reset(); renderStash();
+    };
+    window.deleteTool = (i) => { state.tools.splice(i, 1); saveLocal(); renderStash(); };
+
+    // Calculadora de muestra
+    function calcGauge() {
+      const gs = parseFloat(document.getElementById('gaugeStitches').value) || 0;
+      const gr = parseFloat(document.getElementById('gaugeRows').value) || 0;
+      const tw = parseFloat(document.getElementById('targetWidth').value) || 0;
+      const tl = parseFloat(document.getElementById('targetLength').value) || 0;
+      document.getElementById('calcStitchesOut').textContent = Math.round((gs / 10) * tw);
+      document.getElementById('calcRowsOut').textContent = Math.round((gr / 10) * tl);
+    }
+    ['gaugeStitches', 'gaugeRows', 'targetWidth', 'targetLength'].forEach(id => document.getElementById(id).oninput = calcGauge);
+
+    // Exportar / Importar JSON
+    document.getElementById('exportJsonBtn').onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = DRIVE_FILE_NAME;
+      a.click();
+    };
+    document.getElementById('importJsonInput').onchange = (e) => {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          state = JSON.parse(reader.result);
+          saveLocal(); renderProjects(); renderStash(); renderActiveProject();
+          document.getElementById('driveFeedback').textContent = 'Copia importada correctamente.';
+        } catch {
+          document.getElementById('driveFeedback').textContent = 'El archivo no es un JSON válido.';
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    // Google Drive API
+    document.getElementById('openDriveModalBtn').onclick = () => {
+      document.getElementById('clientIdInput').value = localStorage.getItem(CLIENT_ID_KEY) || '';
+      document.getElementById('driveModal').classList.remove('hidden');
+    };
+    document.getElementById('closeDriveModalBtn').onclick = () => document.getElementById('driveModal').classList.add('hidden');
+    document.getElementById('saveClientIdBtn').onclick = () => {
+      const id = document.getElementById('clientIdInput').value.trim();
+      localStorage.setItem(CLIENT_ID_KEY, id);
+      document.getElementById('driveFeedback').textContent = id ? 'Client ID guardado. Pulsa «Conectar Google Drive».' : 'Introduce un Client ID válido.';
+    };
+
+    document.getElementById('connectDriveBtn').onclick = () => {
+      const clientId = (document.getElementById('clientIdInput').value || localStorage.getItem(CLIENT_ID_KEY) || '').trim();
+      if (!clientId) {
+        document.getElementById('driveFeedback').textContent = 'Primero pega y guarda tu Client ID.';
+        return;
+      }
+      if (!window.google?.accounts?.oauth2) {
+        document.getElementById('driveFeedback').textContent = 'Aún cargando la librería de Google. Espera 2 segundos y reintenta.';
+        return;
+      }
+      tokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: clientId,
+        scope: DRIVE_SCOPE,
+        callback: async (resp) => {
+          if (resp.error) {
+            document.getElementById('driveFeedback').textContent = `Error: ${resp.error}`;
+            return;
+          }
+          accessToken = resp.access_token;
+          document.getElementById('driveDot').className = 'w-2.5 h-2.5 rounded-full bg-blue-500 shrink-0';
+          document.getElementById('driveStatusText').textContent = 'Drive conectado';
+          document.getElementById('driveSyncControls').classList.remove('hidden');
+          document.getElementById('driveFeedback').textContent = 'Conectado correctamente a tu Google Drive.';
+          await findDriveFile();
+        }
+      });
+      tokenClient.requestAccessToken({ prompt: 'consent' });
+    };
+
+    async function findDriveFile() {
+      const q = encodeURIComponent(`name='${DRIVE_FILE_NAME}' and trashed=false`);
+      const res = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)`, {
+        headers: { Authorization: `Bearer ${accessToken}` }
+      });
+      const data = await res.json();
+      driveFileId = data.files?.[0]?.id || null;
+      return driveFileId;
+    }
+
+    document.getElementById('pushToDriveBtn').onclick = async () => {
+      if (!accessToken) return;
+      document.getElementById('lastSyncText').textContent = 'Guardando...';
+      await findDriveFile();
+      const metadata = { name: DRIVE_FILE_NAME, mimeType: 'application/json' };
+      const form = new FormData();
+      form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
+      form.append('file', new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+      const url = driveFileId
+        ? `https://www.googleapis.com/upload/drive/v3/files/${driveFileId}?uploadType=multipart`
+        : 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart';
+      const method = driveFileId ? 'PATCH' : 'POST';
+      const res = await fetch(url, { method, headers: { Authorization: `Bearer ${accessToken}` }, body: form });
+      if (res.ok) {
+        const json = await res.json();
+        driveFileId = json.id || driveFileId;
+        document.getElementById('lastSyncText').textContent = 'Guardado ' + new Date().toLocaleTimeString();
+      } else {
+        document.getElementById('lastSyncText').textContent = 'Error al guardar';
+      }
+    };
+
+    document.getElementById('pullFromDriveBtn').onclick = async () => {
+      if (!accessToken) return;
+      document.getElementById('lastSyncText').textContent = 'Cargando...';
+      const id = await findDriveFile();
+      if (!id) {
+        document.getElementById('lastSyncText').textContent = 'Aún no hay archivo en Drive';
+        return;
+      }
+      const res = await fetch(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`, {
+        headers: { Authorization: `Bearer ${accessToken}` }
+      });
+      if (res.ok) {
+        state = await res.json();
+        saveLocal(); renderProjects(); renderStash(); renderActiveProject();
+        document.getElementById('lastSyncText').textContent = 'Actualizado ' + new Date().toLocaleTimeString();
+      }
+    };
+
+    // Inicio
+    renderProjects();
+    renderStash();
+    calcGauge();
+  </script>
 </body>
 </html>
